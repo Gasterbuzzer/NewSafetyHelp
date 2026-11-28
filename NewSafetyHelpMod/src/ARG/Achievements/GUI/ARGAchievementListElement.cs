@@ -24,18 +24,38 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
         /// </summary>
         private void Awake()
         {
-            Transform descriptionPartTransform = gameObject.transform.Find("descriptionPart");
-
-            if (descriptionPartTransform != null)
+            if (customAchievementToCheck.AchievementIcon != null)
             {
-                descriptionTextMeshPro = descriptionPartTransform.gameObject.GetComponent<TextMeshProUGUI>();
+                Transform descriptionPartTransform = gameObject.transform.Find("descriptionPart");
+
+                if (descriptionPartTransform != null)
+                {
+                    descriptionTextMeshPro = descriptionPartTransform.gameObject.GetComponent<TextMeshProUGUI>();
+                }
+
+                Transform titlePartTransform = gameObject.transform.Find("titlePart");
+
+                if (titlePartTransform != null)
+                {
+                    titleTextMeshPro = titlePartTransform.gameObject.GetComponent<TextMeshProUGUI>();
+                }
             }
-
-            Transform titlePartTransform = gameObject.transform.Find("titlePart");
-
-            if (titlePartTransform != null)
+            else
             {
-                titleTextMeshPro = titlePartTransform.gameObject.GetComponent<TextMeshProUGUI>();
+                Transform descriptionPartTransform =
+                    gameObject.transform.Find("achievementBoxContent").Find("descriptionPart");
+
+                if (descriptionPartTransform != null)
+                {
+                    descriptionTextMeshPro = descriptionPartTransform.gameObject.GetComponent<TextMeshProUGUI>();
+                }
+
+                Transform titlePartTransform = gameObject.transform.Find("achievementBoxContent").Find("titlePart");
+
+                if (titlePartTransform != null)
+                {
+                    titleTextMeshPro = titlePartTransform.gameObject.GetComponent<TextMeshProUGUI>();
+                }
             }
         }
 
@@ -56,15 +76,18 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
                     descriptionTextMeshPro.text = "???";
                 }
 
-                descriptionTextMeshPro.ForceMeshUpdate(true);
+                if (customAchievementToCheck.AchievementIcon != null)
+                {
+                    descriptionTextMeshPro.ForceMeshUpdate(true);
 
-                if (descriptionTextMeshPro.textInfo.lineCount <= 1)
-                {
-                    descriptionTextMeshPro.verticalAlignment = VerticalAlignmentOptions.Baseline;
-                }
-                else
-                {
-                    descriptionTextMeshPro.verticalAlignment = VerticalAlignmentOptions.Top;
+                    if (descriptionTextMeshPro.textInfo.lineCount <= 1)
+                    {
+                        descriptionTextMeshPro.verticalAlignment = VerticalAlignmentOptions.Baseline;
+                    }
+                    else
+                    {
+                        descriptionTextMeshPro.verticalAlignment = VerticalAlignmentOptions.Top;
+                    }
                 }
             }
 

@@ -180,12 +180,13 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             MyImage.SetValue(innerBackgroundAdhereToPalette, innerBackgroundImage);
             innerBackgroundAdhereToPalette.ChangeColors();
 
-            // Text
+            // Title
             GameObject titlePart = new GameObject("titlePart", typeof(RectTransform));
             titlePart.transform.SetParent(achievementBox.transform, false);
 
             TextMeshProUGUI textPartTextMeshProUGUI = titlePart.AddComponent<TextMeshProUGUI>();
             textPartTextMeshProUGUI.color = Color.black;
+            textPartTextMeshProUGUI.fontStyle = FontStyles.Bold;
 
             RectTransform textPartRectTransform = titlePart.GetComponent<RectTransform>();
             textPartRectTransform.anchorMin = new Vector2(0, 0);
@@ -193,11 +194,55 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
 
             if (achievement.AchievementIcon == null)
             {
-                textPartRectTransform.offsetMin = new Vector2(10, 0);
-                textPartRectTransform.offsetMax = new Vector2(-10, 0);
+                GameObject achievementBoxContent = new GameObject("achievementBoxContent", typeof(RectTransform));
+                achievementBoxContent.transform.SetParent(achievementBox.transform, false);
+                achievementBoxContent.transform.SetAsLastSibling();
 
-                textPartTextMeshProUGUI.fontSize = 20;
+                RectTransform achievementBoxRect = achievementBoxContent.GetComponent<RectTransform>();
+                achievementBoxRect.anchorMin = new Vector2(0, 0);
+                achievementBoxRect.anchorMax = new Vector2(1, 1);
+                achievementBoxRect.offsetMin = new Vector2(0, 0);
+                achievementBoxRect.offsetMax = new Vector2(0, 0);
+
+                HorizontalLayoutGroup layoutGroup = achievementBoxContent.AddComponent<HorizontalLayoutGroup>();
+                layoutGroup.padding = new RectOffset(10, 10, 5, 5);
+                layoutGroup.childAlignment = TextAnchor.MiddleLeft;
+                layoutGroup.spacing = 30f;
+                layoutGroup.childControlWidth = true;
+                layoutGroup.childControlHeight = true;
+                layoutGroup.childForceExpandWidth = false;
+                layoutGroup.childForceExpandHeight = true;
+
+                // Title part
+                textPartRectTransform.SetParent(achievementBoxContent.transform, false);
+
+                textPartTextMeshProUGUI.fontSize = 16;
                 textPartTextMeshProUGUI.alignment = TextAlignmentOptions.MidlineLeft;
+                textPartTextMeshProUGUI.overflowMode = TextOverflowModes.Truncate;
+                textPartTextMeshProUGUI.enableWordWrapping = true;
+
+                LayoutElement titleLayout = textPartRectTransform.gameObject.AddComponent<LayoutElement>();
+                titleLayout.minWidth = 130f;
+                titleLayout.preferredWidth = 130f;
+                titleLayout.flexibleWidth = 0f;
+
+                // Description Part
+                GameObject descriptionPart = new GameObject("descriptionPart", typeof(RectTransform));
+                descriptionPart.transform.SetParent(achievementBoxContent.transform, false);
+
+                TextMeshProUGUI descriptionPartTextMeshProUGUI = descriptionPart.AddComponent<TextMeshProUGUI>();
+                descriptionPartTextMeshProUGUI.color = Color.black;
+
+                descriptionPartTextMeshProUGUI.fontSize = 13;
+                descriptionPartTextMeshProUGUI.alignment = TextAlignmentOptions.MidlineLeft;
+
+                descriptionPartTextMeshProUGUI.enableWordWrapping = true;
+                descriptionPartTextMeshProUGUI.overflowMode = TextOverflowModes.Truncate;
+
+                LayoutElement descLayout = descriptionPart.AddComponent<LayoutElement>();
+                descLayout.minWidth = 0f;
+                descLayout.preferredWidth = 0f;
+                descLayout.flexibleWidth = 1f;
             }
             else
             {
@@ -224,7 +269,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
                 achievementIconImage.sprite = achievement.AchievementIcon;
 
                 // Adjust the Title
-                textPartRectTransform.offsetMin = new Vector2(70, 40);
+                textPartRectTransform.offsetMin = new Vector2(80, 40);
                 textPartRectTransform.offsetMax = new Vector2(-170, 0);
 
                 textPartTextMeshProUGUI.fontSize = 18;
@@ -251,9 +296,9 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
                 descriptionPartRectTransform.pivot = new Vector2(0, 1f);
                 descriptionPartRectTransform.sizeDelta = new Vector2(-75, -25);
                 descriptionPartRectTransform.anchoredPosition = new Vector2(77, -27);
-            }
 
-            titlePart.transform.SetAsLastSibling();
+                titlePart.transform.SetAsLastSibling();
+            }
         }
 
         /// <summary>
