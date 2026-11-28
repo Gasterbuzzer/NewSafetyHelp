@@ -1,5 +1,4 @@
-﻿using System.Reflection;
-using JetBrains.Annotations;
+﻿using JetBrains.Annotations;
 using NewSafetyHelp.ImportFiles;
 using NewSafetyHelp.LoggingSystem;
 using TMPro;
@@ -10,9 +9,6 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
 {
     public static class ARGAchievements
     {
-        private static readonly FieldInfo MyImage = typeof(AdhereToPalette).GetField("myImage",
-            BindingFlags.NonPublic | BindingFlags.Instance);
-
         private const float AchievementBoxHeight = 80f;
         private const float AchievementBoxWidth = 345f;
 
@@ -156,11 +152,6 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             backgroundCornerImage.color = new Color32(125, 125, 255, 255);
             backgroundCornerImage.sprite = null;
 
-            AdhereToPalette backgroundCornerAdhereToPalette = backgroundCorner.AddComponent<AdhereToPalette>();
-            backgroundCornerAdhereToPalette.colorSwatchInt = 2;
-            MyImage.SetValue(backgroundCornerAdhereToPalette, backgroundCornerImage);
-            backgroundCornerAdhereToPalette.ChangeColors();
-
             // Inner Background
             GameObject innerBackground = new GameObject("innerBackgroundImage", typeof(RectTransform));
             innerBackground.transform.SetParent(backgroundCorner.transform, false);
@@ -174,11 +165,6 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             Image innerBackgroundImage = innerBackground.AddComponent<Image>();
             innerBackgroundImage.color = new Color32(125, 125, 255, 255);
             innerBackgroundImage.sprite = null;
-
-            AdhereToPalette innerBackgroundAdhereToPalette = innerBackground.AddComponent<AdhereToPalette>();
-            innerBackgroundAdhereToPalette.colorSwatchInt = 3;
-            MyImage.SetValue(innerBackgroundAdhereToPalette, innerBackgroundImage);
-            innerBackgroundAdhereToPalette.ChangeColors();
 
             // Title
             GameObject titlePart = new GameObject("titlePart", typeof(RectTransform));

@@ -1,5 +1,6 @@
 ﻿using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace NewSafetyHelp.ARG.Achievements.GUI
 {
@@ -7,8 +8,12 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
     {
         private TextMeshProUGUI descriptionTextMeshPro;
         private TextMeshProUGUI titleTextMeshPro;
+        private Image innerBackground;
+        private Image cornerBackground;
 
         private CustomAchievement customAchievementToCheck;
+
+        private static readonly Color GreyColor = new Color(90f / 255f, 90f / 255f, 90f / 255f);
 
         /// <summary>
         /// Initializes the ARG Achievements variables.
@@ -57,6 +62,20 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
                     titleTextMeshPro = titlePartTransform.gameObject.GetComponent<TextMeshProUGUI>();
                 }
             }
+
+            // Backgrounds
+            Transform backgroundCornerTransform = gameObject.transform.Find("backgroundCorner");
+            if (backgroundCornerTransform != null)
+            {
+                cornerBackground = backgroundCornerTransform.gameObject.GetComponent<Image>();
+            }
+
+            Transform innerBackgroundTransform =
+                gameObject.transform.Find("backgroundCorner").Find("innerBackgroundImage");
+            if (innerBackgroundTransform != null)
+            {
+                innerBackground = innerBackgroundTransform.gameObject.GetComponent<Image>();
+            }
         }
 
         /// <summary>
@@ -101,6 +120,32 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
                 else
                 {
                     titleTextMeshPro.text = "???";
+                }
+            }
+
+            // Background Color
+            if (!customAchievementToCheck.AchievementPreference.Value)
+            {
+                if (innerBackground != null)
+                {
+                    innerBackground.color = GreyColor * GlobalVariables.colorPaletteController.colorPalette.colorSwatch[3];
+                }
+
+                if (cornerBackground != null)
+                {
+                    cornerBackground.color = GreyColor * GlobalVariables.colorPaletteController.colorPalette.colorSwatch[2];
+                }
+            }
+            else
+            {
+                if (innerBackground != null)
+                {
+                    innerBackground.color =  GlobalVariables.colorPaletteController.colorPalette.colorSwatch[3];
+                }
+
+                if (cornerBackground != null)
+                {
+                    cornerBackground.color = GlobalVariables.colorPaletteController.colorPalette.colorSwatch[2];
                 }
             }
         }
