@@ -646,6 +646,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = false
             };
 
+            VariableChanged<bool> enableHintImageBorder = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
             /*
              * Entry
              */
@@ -1149,6 +1154,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "hint_increase_box_color",
                 ref hintIncreaseColor);
 
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "enable_hint_image_border",
+                ref enableHintImageBorder);
+
             /*
              * Entry
              */
@@ -1321,6 +1329,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 HintForDayPadY = hintForDayPadY,
 
                 HintTitleFontSize = hintTitleFontSize,
+
+                EnableHintImageBorder = enableHintImageBorder,
 
                 EntryPlaceholderImage = entryPlaceholderImage,
 
