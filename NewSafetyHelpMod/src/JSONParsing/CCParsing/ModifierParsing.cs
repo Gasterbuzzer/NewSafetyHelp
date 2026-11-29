@@ -1315,6 +1315,13 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 HintForTheDayFontSize = hintForTheDayFontSize,
                 HintIncreaseColor = hintIncreaseColor,
 
+                HintTitlePadX = hintTitlePadX,
+                HintTitlePadY = hintTitlePadY,
+                HintForDayPadX = hintForDayPadX,
+                HintForDayPadY = hintForDayPadY,
+
+                HintTitleFontSize = hintTitleFontSize,
+
                 EntryPlaceholderImage = entryPlaceholderImage,
 
                 ShowDefaultUIAccuracyText = showDefaultUIAccuracyText,
