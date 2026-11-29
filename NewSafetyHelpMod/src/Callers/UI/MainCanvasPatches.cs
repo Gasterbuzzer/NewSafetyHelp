@@ -14,6 +14,7 @@ using NewSafetyHelp.CustomCampaignSystem.Helper.AccuracyHelpers;
 using NewSafetyHelp.CustomCampaignSystem.Hint;
 using NewSafetyHelp.CustomCampaignSystem.Modifier.Data;
 using NewSafetyHelp.CustomDesktop;
+using NewSafetyHelp.ImportFiles;
 using NewSafetyHelp.InGameSettings;
 using NewSafetyHelp.LoggingSystem;
 using TMPro;
@@ -211,6 +212,10 @@ namespace NewSafetyHelp.Callers.UI
 
             private static readonly FieldInfo StartingSize = typeof(TextSizer).GetField(
                 "startingSize",
+                BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public | BindingFlags.Static);
+
+            private static readonly FieldInfo MyImage = typeof(AdhereToPalette).GetField(
+                "myImage",
                 BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public | BindingFlags.Static);
 
             /// <summary>
@@ -602,6 +607,7 @@ namespace NewSafetyHelp.Callers.UI
                             hintTextComponent.text = HintHelper.GetRandomHint();
                         }
 
+                        // Hint Title
                         (bool foundModifier, VariableChanged<List<string>> value) hintTitle =
                             CustomCampaignGlobal.GetActiveModifierValue(c => c.HintTitle,
                                 vCs => vCs.HasChanged);
@@ -666,17 +672,55 @@ namespace NewSafetyHelp.Callers.UI
                                 hintTitle.value.Data[Random.Range(0, hintTitle.value.Data.Count)];
                         }
 
-                        // Create image
-                        GameObject hintImage = new GameObject("HintImage");
-                        hintImage.transform.SetParent(hintGameObject.transform);
+                        // Create Border around Image
+                        GameObject hintImageBorder = new GameObject("HintImageBorder");
+                        hintImageBorder.transform.SetParent(hintGameObject.transform);
 
-                        RectTransform hintImageRectTransform = hintImage.AddComponent<RectTransform>();
-
-                        hintImageRectTransform.localPosition = new Vector3(-130, 0, 0);
+                        RectTransform hintImageBorderRectTransform = hintImageBorder.AddComponent<RectTransform>();
+                        hintImageBorderRectTransform.localPosition = new Vector3(-130, 0, 0);
 
                         (bool foundModifier, VariableChanged<float> value) scaleImageHint =
                             CustomCampaignGlobal.GetActiveModifierValue(c => c.ScaleImageHint,
                                 vCs => vCs.HasChanged);
+
+                        if (scaleImageHint.foundModifier
+                            && scaleImageHint.value.HasChanged)
+                        {
+                            hintImageBorderRectTransform.sizeDelta = new Vector2(scaleImageHint.value.Data + 0.2f,
+                                scaleImageHint.value.Data + 0.2f);
+                        }
+                        else
+                        {
+                            hintImageBorderRectTransform.sizeDelta = new Vector2(1.2f, 1.2f);
+                        }
+
+                        (bool foundModifier, VariableChanged<bool> value) enableHintImageBorder =
+                            CustomCampaignGlobal.GetActiveModifierValue(c => c.EnableHintImageBorder,
+                                vCs => vCs.HasChanged);
+
+                        if (enableHintImageBorder.foundModifier
+                            && enableHintImageBorder.value.Data)
+                        {
+                            hintImageBorder.AddComponent<CanvasRenderer>();
+                            Image hintImageBorderComponent = hintImageBorder.AddComponent<Image>();
+
+                            hintImageBorderComponent.sprite = EmbedLoader.Frame;
+
+                            // Adhere to color palette.
+                            AdhereToPalette hintImageBorderAdhereToColorPalette =
+                                hintImageBorder.AddComponent<AdhereToPalette>();
+                            hintImageBorderAdhereToColorPalette.colorSwatchInt = 2;
+
+                            MyImage.SetValue(hintImageBorderAdhereToColorPalette, hintImageBorderComponent);
+                        }
+
+                        // Create image
+                        GameObject hintImage = new GameObject("HintImage");
+                        hintImage.transform.SetParent(hintImageBorder.transform);
+
+                        RectTransform hintImageRectTransform = hintImage.AddComponent<RectTransform>();
+
+                        hintImageRectTransform.localPosition = new Vector3(0, 0, 0);
 
                         if (scaleImageHint.foundModifier
                             && scaleImageHint.value.HasChanged)
@@ -686,7 +730,7 @@ namespace NewSafetyHelp.Callers.UI
                         }
                         else
                         {
-                            hintImageRectTransform.sizeDelta = new Vector2(1, 1);
+                            hintImageRectTransform.sizeDelta = new Vector2(1, 1f);
                         }
 
                         hintImage.AddComponent<CanvasRenderer>();

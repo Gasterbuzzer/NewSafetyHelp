@@ -523,6 +523,11 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = false
         };
 
+        public VariableChanged<bool> EnableHintImageBorder = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
         /*
          * Entry
          */
