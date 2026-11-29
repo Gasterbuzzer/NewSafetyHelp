@@ -39,7 +39,7 @@ namespace NewSafetyHelp.VersionChecker
             }
             else
             {
-                LoggingHelper.InfoLog($"Loaded Mod DLL: '{modChecksum}'.");
+                LoggingHelper.InfoLog($"Loaded Mod DLL: '{modChecksum}'.", consoleColor: ConsoleColor.Green);
             }
         }
     }
