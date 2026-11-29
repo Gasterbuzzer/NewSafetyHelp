@@ -112,7 +112,7 @@ namespace NewSafetyHelp.ARG.Achievements
                 ARGAchievementCategory, true);
 
             ArcanaMachinae = new CustomAchievement("Arcana Machinae",
-                "Gain entry to the ADMIN console.", null,
+                "Gain entry to the ADMIN console.", EmbedLoader.AdminIcon,
                 ARGAchievementCategory, true);
 
             // All achievements

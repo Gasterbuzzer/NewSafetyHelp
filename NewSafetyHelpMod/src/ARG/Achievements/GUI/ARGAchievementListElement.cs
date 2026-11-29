@@ -10,6 +10,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
         private TextMeshProUGUI titleTextMeshPro;
         private Image innerBackground;
         private Image cornerBackground;
+        private Image achievementIcon;
 
         private CustomAchievement customAchievementToCheck;
 
@@ -44,6 +45,13 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
                 {
                     titleTextMeshPro = titlePartTransform.gameObject.GetComponent<TextMeshProUGUI>();
                 }
+
+                Transform achievementIconTransform = gameObject.transform.Find("achievementIcon");
+
+                if (achievementIconTransform != null)
+                {
+                    achievementIcon = achievementIconTransform.gameObject.GetComponent<Image>();
+                }
             }
             else
             {
@@ -60,6 +68,13 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
                 if (titlePartTransform != null)
                 {
                     titleTextMeshPro = titlePartTransform.gameObject.GetComponent<TextMeshProUGUI>();
+                }
+
+                Transform achievementIconTransform = gameObject.transform.Find("achievementIcon");
+
+                if (achievementIconTransform != null)
+                {
+                    achievementIcon = achievementIconTransform.gameObject.GetComponent<Image>();
                 }
             }
 
@@ -128,24 +143,42 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             {
                 if (innerBackground != null)
                 {
-                    innerBackground.color = GreyColor * GlobalVariables.colorPaletteController.colorPalette.colorSwatch[3];
+                    innerBackground.color =
+                        GreyColor * GlobalVariables.colorPaletteController.colorPalette.colorSwatch[3];
                 }
 
                 if (cornerBackground != null)
                 {
-                    cornerBackground.color = GreyColor * GlobalVariables.colorPaletteController.colorPalette.colorSwatch[2];
+                    cornerBackground.color =
+                        GreyColor * GlobalVariables.colorPaletteController.colorPalette.colorSwatch[2];
+                }
+
+                if (cornerBackground != null)
+                {
+                    cornerBackground.color =
+                        GreyColor * GlobalVariables.colorPaletteController.colorPalette.colorSwatch[2];
+                }
+
+                if (achievementIcon != null)
+                {
+                    achievementIcon.color = GreyColor;
                 }
             }
             else
             {
                 if (innerBackground != null)
                 {
-                    innerBackground.color =  GlobalVariables.colorPaletteController.colorPalette.colorSwatch[3];
+                    innerBackground.color = GlobalVariables.colorPaletteController.colorPalette.colorSwatch[3];
                 }
 
                 if (cornerBackground != null)
                 {
                     cornerBackground.color = GlobalVariables.colorPaletteController.colorPalette.colorSwatch[2];
+                }
+
+                if (achievementIcon != null)
+                {
+                    achievementIcon.color = Color.white;
                 }
             }
         }
