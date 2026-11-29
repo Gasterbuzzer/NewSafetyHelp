@@ -300,6 +300,7 @@
         <Compile Include="src\MainGameBugFixes\ScreenResolutionBugFix.cs" />
         <Compile Include="src\MainGameBugFixes\UISoundBugFix.cs" />
         <Compile Include="src\VersionChecker\AsyncVersionChecker.cs" />
+        <Compile Include="src\VersionChecker\ChecksumChecker.cs" />
     </ItemGroup>
     <ItemGroup>
         <Content Include="config.txt" />

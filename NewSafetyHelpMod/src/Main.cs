@@ -27,6 +27,9 @@ namespace NewSafetyHelp
 
             // Check for updates.
             _ = AsyncVersionChecker.CheckForUpdates();
+
+            // Print out checksum
+            ChecksumChecker.PrintModChecksum();
         }
 
         public override void OnLateInitializeMelon()
