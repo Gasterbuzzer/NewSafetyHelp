@@ -19,6 +19,8 @@ namespace NewSafetyHelp.ImportFiles
 
         [CanBeNull] public static Sprite AdminIcon;
 
+        [CanBeNull] public static Sprite Frame;
+
         [CanBeNull] public static RichAudioClip AchievementSound;
 
         public static void Initialize()
@@ -174,6 +176,8 @@ namespace NewSafetyHelp.ImportFiles
             ClockHand = ImageImport.LoadEmbeddedImage("clock_hand.png");
 
             AdminIcon = ImageImport.LoadEmbeddedImage("admin_icon.png");
+
+            Frame = ImageImport.LoadEmbeddedImage("frame.png");
 
             LoggingHelper.DebugLog("Finished the starting of the embed loading coroutines.");
         }

@@ -310,9 +310,6 @@
         <Folder Include="src\Audio\EmbeddedAudio\" />
     </ItemGroup>
     <ItemGroup>
-        <Folder Include="src\ImportFiles\EmbeddedImages\"/>
-    </ItemGroup>
-    <ItemGroup>
         <EmbeddedResource Include="src\Audio\EmbeddedAudio\*.wav"/>
         <EmbeddedResource Include="src\Audio\EmbeddedAudio\*.mp3"/>
     </ItemGroup>
