@@ -529,7 +529,7 @@ namespace NewSafetyHelp.Callers.UI
                         // Color
                         hintGameObject.AddComponent<HintStartScript>();
 
-                        // Hint Text
+                        // Hint For The Day Text
                         GameObject hintText = hintGameObject.transform.GetChild(0).gameObject;
                         hintText.name = "HintTextContent";
 
@@ -696,12 +696,12 @@ namespace NewSafetyHelp.Callers.UI
                         if (scaleImageHint.foundModifier
                             && scaleImageHint.value.HasChanged)
                         {
-                            hintImageBorderRectTransform.sizeDelta = new Vector2(scaleImageHint.value.Data + 0.2f,
-                                scaleImageHint.value.Data + 0.2f);
+                            hintImageBorderRectTransform.sizeDelta = new Vector2(scaleImageHint.value.Data + 0.1f,
+                                scaleImageHint.value.Data + 0.1f);
                         }
                         else
                         {
-                            hintImageBorderRectTransform.sizeDelta = new Vector2(1.2f, 1.2f);
+                            hintImageBorderRectTransform.sizeDelta = new Vector2(1.1f, 1.1f);
                         }
 
                         (bool foundModifier, VariableChanged<bool> value) enableHintImageBorder =

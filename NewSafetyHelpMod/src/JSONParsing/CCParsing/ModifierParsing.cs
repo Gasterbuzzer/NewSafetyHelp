@@ -1174,7 +1174,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 ref hintTitleFontSize);
 
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "hint_for_day_font_size",
-                ref hintTitleFontSize);
+                ref hintForTheDayFontSize);
 
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "hint_increase_box_color",
                 ref hintIncreaseColor);
