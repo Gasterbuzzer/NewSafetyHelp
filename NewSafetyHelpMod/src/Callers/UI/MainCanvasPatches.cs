@@ -672,6 +672,16 @@ namespace NewSafetyHelp.Callers.UI
                                 hintTitle.value.Data[Random.Range(0, hintTitle.value.Data.Count)];
                         }
 
+                        // Hint Text changes afterward:
+                        (bool foundModifier, VariableChanged<bool> value) hintForTheDayAlignLeft =
+                            CustomCampaignGlobal.GetActiveModifierValue(c => c.HintForTheDayAlignLeft,
+                                vCs => vCs.HasChanged);
+
+                        if (hintForTheDayAlignLeft.foundModifier && hintForTheDayAlignLeft.value.Data)
+                        {
+                            hintTextComponent.horizontalAlignment = HorizontalAlignmentOptions.Left;
+                        }
+
                         // Create Border around Image
                         GameObject hintImageBorder = new GameObject("HintImageBorder");
                         hintImageBorder.transform.SetParent(hintGameObject.transform);
@@ -704,7 +714,18 @@ namespace NewSafetyHelp.Callers.UI
                             hintImageBorder.AddComponent<CanvasRenderer>();
                             Image hintImageBorderComponent = hintImageBorder.AddComponent<Image>();
 
-                            hintImageBorderComponent.sprite = EmbedLoader.Frame;
+                            (bool foundModifier, VariableChanged<Sprite> value) hintImageBorderModifierValue =
+                                CustomCampaignGlobal.GetActiveModifierValue(c => c.HintImageBorder,
+                                    vCs => vCs.HasChanged);
+
+                            if (hintImageBorderModifierValue.foundModifier)
+                            {
+                                hintImageBorderComponent.sprite = hintImageBorderModifierValue.value.Data;
+                            }
+                            else
+                            {
+                                hintImageBorderComponent.sprite = EmbedLoader.Frame;
+                            }
 
                             // Adhere to color palette.
                             AdhereToPalette hintImageBorderAdhereToColorPalette =
@@ -714,7 +735,7 @@ namespace NewSafetyHelp.Callers.UI
                             MyImage.SetValue(hintImageBorderAdhereToColorPalette, hintImageBorderComponent);
                         }
 
-                        // Create image
+                        // Hint Image
                         GameObject hintImage = new GameObject("HintImage");
                         hintImage.transform.SetParent(hintImageBorder.transform);
 
@@ -736,21 +757,34 @@ namespace NewSafetyHelp.Callers.UI
                         hintImage.AddComponent<CanvasRenderer>();
                         Image hintImageComponent = hintImage.AddComponent<Image>();
 
-                        (bool foundModifier, VariableChanged<List<Sprite>> value) imageHintForTheDay =
-                            CustomCampaignGlobal.GetActiveModifierValue(c => c.ImageHintForTheDay,
+                        (bool foundModifier, VariableChanged<List<Sprite>> value) animatedHintImage =
+                            CustomCampaignGlobal.GetActiveModifierValue(c => c.AnimatedHintImage,
                                 vCs => vCs.HasChanged);
 
-                        if (imageHintForTheDay.foundModifier
-                            && imageHintForTheDay.value.HasChanged)
+                        if (animatedHintImage.foundModifier && animatedHintImage.value.HasChanged)
                         {
-                            hintImageComponent.sprite =
-                                imageHintForTheDay.value.Data[Random.Range(0, imageHintForTheDay.value.Data.Count)];
+                            HintAnimatedImage hintAnimatedImage = hintImage.AddComponent<HintAnimatedImage>();
+                            hintAnimatedImage.animatedSprites = animatedHintImage.value.Data;
+                            hintAnimatedImage.hintImageComponent = hintImageComponent;
                         }
                         else
                         {
-                            // Fallback image
-                            hintImageComponent.sprite = GameObject.Find("MainCanvas/Panel").transform.GetChild(12)
-                                .GetChild(0).GetComponent<Image>().sprite;
+                            (bool foundModifier, VariableChanged<List<Sprite>> value) imageHintForTheDay =
+                                CustomCampaignGlobal.GetActiveModifierValue(c => c.ImageHintForTheDay,
+                                    vCs => vCs.HasChanged);
+
+                            if (imageHintForTheDay.foundModifier
+                                && imageHintForTheDay.value.HasChanged)
+                            {
+                                hintImageComponent.sprite =
+                                    imageHintForTheDay.value.Data[Random.Range(0, imageHintForTheDay.value.Data.Count)];
+                            }
+                            else
+                            {
+                                // Fallback image
+                                hintImageComponent.sprite = GameObject.Find("MainCanvas/Panel").transform.GetChild(12)
+                                    .GetChild(0).GetComponent<Image>().sprite;
+                            }
                         }
                     }
                 }
@@ -1193,16 +1227,94 @@ namespace NewSafetyHelp.Callers.UI
                                 GameObject.Find("MainCanvas/Panel").transform.Find("SoftwareIntroPanel").gameObject;
 
                             GameObject clockInPanel = softwareIntroGameObject.transform.GetChild(0).gameObject;
-                            
+
                             GameObject clockOutElements = clockInPanel.transform.GetChild(1).gameObject;
-                            
+
                             GameObject accuracyText = clockOutElements.transform.GetChild(3).gameObject;
 
                             accuracyText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -120);
-                            
+
                             GameObject clockOutButton = clockOutElements.transform.GetChild(2).gameObject;
-                            
+
                             clockOutButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(-0.0015f, -160);
+
+                            // Refresh the tip.
+
+                            GameObject hintParent = clockInPanel.transform.Find("HintSystemUIParent").gameObject;
+                            GameObject hintDescription = hintParent.transform.Find("HintTextContent").gameObject;
+
+                            (bool foundModifier, VariableChanged<List<string>> value) hintForTheDay =
+                                CustomCampaignGlobal.GetActiveModifierValue(c => c.HintForTheDay,
+                                    vCs => vCs.HasChanged);
+
+                            if (hintForTheDay.foundModifier
+                                && hintForTheDay.value.HasChanged)
+                            {
+                                (bool foundModifier, VariableChanged<List<float>> value) hintChances =
+                                    CustomCampaignGlobal.GetActiveModifierValue(c => c.HintChances,
+                                        vCs => vCs.HasChanged);
+
+                                string hintString = HintHelper.GetHintFromList(hintForTheDay, hintChances);
+
+                                if (hintString.Length <= 33)
+                                {
+                                    hintDescription.GetComponent<TextMeshProUGUI>().verticalAlignment =
+                                        VerticalAlignmentOptions.Baseline;
+                                }
+
+                                hintDescription.GetComponent<TextMeshProUGUI>().text = hintString;
+                            }
+                            else
+                            {
+                                hintDescription.GetComponent<TextMeshProUGUI>().text = HintHelper.GetRandomHint();
+                            }
+
+                            // Hint Title
+
+                            GameObject hintTitleGameObject = hintParent.transform.Find("HintTitle").gameObject;
+
+                            (bool foundModifier, VariableChanged<List<string>> value) hintTitle =
+                                CustomCampaignGlobal.GetActiveModifierValue(c => c.HintTitle,
+                                    vCs => vCs.HasChanged);
+
+                            if (hintTitle.foundModifier
+                                && hintTitle.value.HasChanged)
+                            {
+                                hintTitleGameObject.GetComponent<TextMeshProUGUI>().text =
+                                    hintTitle.value.Data[Random.Range(0, hintTitle.value.Data.Count)];
+                            }
+
+                            // Hint Image
+
+                            (bool foundModifier, VariableChanged<List<Sprite>> value) animatedHintImage =
+                                CustomCampaignGlobal.GetActiveModifierValue(c => c.AnimatedHintImage,
+                                    vCs => vCs.HasChanged);
+
+                            GameObject hintImageGameObject = hintParent.transform.Find("HintImageBorder")
+                                .Find("HintImage").gameObject;
+
+                            if (!animatedHintImage.foundModifier)
+                            {
+                                (bool foundModifier, VariableChanged<List<Sprite>> value) imageHintForTheDay =
+                                    CustomCampaignGlobal.GetActiveModifierValue(c => c.ImageHintForTheDay,
+                                        vCs => vCs.HasChanged);
+
+                                if (imageHintForTheDay.foundModifier
+                                    && imageHintForTheDay.value.HasChanged)
+                                {
+                                    hintImageGameObject.GetComponent<Image>().sprite =
+                                        imageHintForTheDay.value.Data[
+                                            Random.Range(0, imageHintForTheDay.value.Data.Count)];
+                                }
+                                else
+                                {
+                                    // Fallback image
+                                    hintImageGameObject.GetComponent<Image>().sprite = GameObject
+                                        .Find("MainCanvas/Panel")
+                                        .transform.GetChild(12)
+                                        .GetChild(0).GetComponent<Image>().sprite;
+                                }
+                            }
                         }
                         else // If to disable.
                         {

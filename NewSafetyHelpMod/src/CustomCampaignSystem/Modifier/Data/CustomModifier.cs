@@ -528,7 +528,27 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = false
         };
 
+        public VariableChanged<Sprite> HintImageBorder = new VariableChanged<Sprite>
+        {
+            Data = null
+        };
+
         public VariableChanged<bool> DisableHintsClockOutScreen = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
+        public VariableChanged<List<Sprite>> AnimatedHintImage = new VariableChanged<List<Sprite>>
+        {
+            Data = new List<Sprite>()
+        };
+
+        public VariableChanged<float> AnimatedHintImageInverseTimeScale = new VariableChanged<float>
+        {
+            Data = 1.0f
+        };
+
+        public VariableChanged<bool> HintForTheDayAlignLeft = new VariableChanged<bool>
         {
             Data = false
         };

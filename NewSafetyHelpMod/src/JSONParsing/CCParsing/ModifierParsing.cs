@@ -651,7 +651,27 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = false
             };
 
+            VariableChanged<Sprite> hintImageBorder = new VariableChanged<Sprite>
+            {
+                Data = null
+            };
+
             VariableChanged<bool> disableHintsClockOutScreen = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
+            VariableChanged<List<Sprite>> animatedHintImage = new VariableChanged<List<Sprite>>
+            {
+                Data = new List<Sprite>()
+            };
+
+            VariableChanged<float> animatedHintImageInverseTimeScale = new VariableChanged<float>
+            {
+                Data = 1.0f
+            };
+
+            VariableChanged<bool> hintForTheDayAlignLeft = new VariableChanged<bool>
             {
                 Data = false
             };
@@ -1162,8 +1182,20 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "enable_hint_image_border",
                 ref enableHintImageBorder);
 
+            ImageParsingHelper.TryAssignSpriteChanged(jObjectParsed, "hint_image_border",
+                ref hintImageBorder, jsonFolderPath, usermodFolderPath, customCampaignName);
+
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "disable_hint_in_clock_out_screen",
                 ref disableHintsClockOutScreen);
+
+            ImageParsingHelper.TryAssignSpriteListOrSingleSpriteVariableChanged(jObjectParsed, "hint_animated_image",
+                ref animatedHintImage, jsonFolderPath, usermodFolderPath);
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "hint_animated_image_inverse_time_scale",
+                ref animatedHintImageInverseTimeScale);
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "hint_for_day_align_left",
+                ref hintForTheDayAlignLeft);
 
             /*
              * Entry
@@ -1339,8 +1371,14 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 HintTitleFontSize = hintTitleFontSize,
 
                 EnableHintImageBorder = enableHintImageBorder,
+                HintImageBorder = hintImageBorder,
 
                 DisableHintsClockOutScreen = disableHintsClockOutScreen,
+
+                AnimatedHintImage = animatedHintImage,
+                AnimatedHintImageInverseTimeScale = animatedHintImageInverseTimeScale,
+
+                HintForTheDayAlignLeft = hintForTheDayAlignLeft,
 
                 EntryPlaceholderImage = entryPlaceholderImage,
 

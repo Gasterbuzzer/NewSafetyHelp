@@ -207,6 +207,7 @@
         <Compile Include="src\CustomCampaignSystem\Helper\AccuracyTextPatches.cs" />
         <Compile Include="src\CustomCampaignSystem\Helper\CallerRequirementHelper\CallerRequirement.cs" />
         <Compile Include="src\CustomCampaignSystem\Helper\RandomFromList.cs" />
+        <Compile Include="src\CustomCampaignSystem\Hint\HintAnimatedImage.cs" />
         <Compile Include="src\CustomCampaignSystem\Hint\HintStartScript.cs" />
         <Compile Include="src\CustomCampaignSystem\InGamePatches\SelectPreviousEntryPatch.cs" />
         <Compile Include="src\CustomCampaignSystem\LinkApps\LinkApp.cs" />
