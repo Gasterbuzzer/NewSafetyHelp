@@ -1171,12 +1171,51 @@ namespace NewSafetyHelp.Callers.UI
                 IntermissionMusicHelper.StopIntermissionMusicRoutine();
 
                 // Disable Hint
-                GameObject softwareIntroGameObject =
-                    GameObject.Find("MainCanvas/Panel").transform.Find("SoftwareIntroPanel").gameObject;
+                if (CustomCampaignGlobal.InCustomCampaign)
+                {
+                    // If we have the hint system enabled
 
-                GameObject clockInPanel = softwareIntroGameObject.transform.GetChild(0).gameObject;
+                    (bool foundModifier, VariableChanged<bool> value) enableDayStartHint =
+                        CustomCampaignGlobal.GetActiveModifierValue(c => c.EnableDayStartHint,
+                            vCs => vCs.HasChanged);
 
-                clockInPanel.transform.Find("HintSystemUIParent").gameObject.SetActive(false);
+                    (bool foundModifier, VariableChanged<bool> value) disableHintsClockOutScreen =
+                        CustomCampaignGlobal.GetActiveModifierValue(c => c.DisableHintsClockOutScreen,
+                            vCs => vCs.HasChanged);
+
+                    if (enableDayStartHint.foundModifier
+                        && enableDayStartHint.value.Data)
+                    {
+                        if (!disableHintsClockOutScreen.foundModifier || !disableHintsClockOutScreen.value.Data)
+                        {
+                            // First we move around the elements.
+                            GameObject softwareIntroGameObject =
+                                GameObject.Find("MainCanvas/Panel").transform.Find("SoftwareIntroPanel").gameObject;
+
+                            GameObject clockInPanel = softwareIntroGameObject.transform.GetChild(0).gameObject;
+                            
+                            GameObject clockOutElements = clockInPanel.transform.GetChild(1).gameObject;
+                            
+                            GameObject accuracyText = clockOutElements.transform.GetChild(3).gameObject;
+
+                            accuracyText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -120);
+                            
+                            GameObject clockOutButton = clockOutElements.transform.GetChild(2).gameObject;
+                            
+                            clockOutButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(-0.0015f, -160);
+                        }
+                        else // If to disable.
+                        {
+                            GameObject softwareIntroGameObject =
+                                GameObject.Find("MainCanvas/Panel").transform.Find("SoftwareIntroPanel").gameObject;
+
+                            GameObject clockInPanel = softwareIntroGameObject.transform.GetChild(0).gameObject;
+
+                            clockInPanel.transform.Find("HintSystemUIParent").gameObject.SetActive(false);
+                        }
+                    }
+                }
+
 
                 yield return new WaitForSeconds(5f);
 

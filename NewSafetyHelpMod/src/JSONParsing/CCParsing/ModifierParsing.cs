@@ -651,6 +651,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = false
             };
 
+            VariableChanged<bool> disableHintsClockOutScreen = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
             /*
              * Entry
              */
@@ -1157,6 +1162,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "enable_hint_image_border",
                 ref enableHintImageBorder);
 
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "disable_hint_in_clock_out_screen",
+                ref disableHintsClockOutScreen);
+
             /*
              * Entry
              */
@@ -1331,6 +1339,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 HintTitleFontSize = hintTitleFontSize,
 
                 EnableHintImageBorder = enableHintImageBorder,
+
+                DisableHintsClockOutScreen = disableHintsClockOutScreen,
 
                 EntryPlaceholderImage = entryPlaceholderImage,
 

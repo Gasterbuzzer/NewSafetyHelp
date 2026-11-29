@@ -528,6 +528,11 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = false
         };
 
+        public VariableChanged<bool> DisableHintsClockOutScreen = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
         /*
          * Entry
          */
