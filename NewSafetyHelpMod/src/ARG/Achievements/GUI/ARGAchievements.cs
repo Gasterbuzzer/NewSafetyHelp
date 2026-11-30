@@ -260,6 +260,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
 
                 textPartTextMeshProUGUI.fontSize = 18;
                 textPartTextMeshProUGUI.alignment = TextAlignmentOptions.Center;
+                textPartTextMeshProUGUI.horizontalAlignment = HorizontalAlignmentOptions.Left;
 
                 // Adding Description
                 GameObject descriptionPart = new GameObject("descriptionPart", typeof(RectTransform));
