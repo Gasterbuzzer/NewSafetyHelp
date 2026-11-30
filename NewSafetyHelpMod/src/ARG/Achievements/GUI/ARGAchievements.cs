@@ -93,6 +93,9 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             scrollViewRectTransform.offsetMax = new Vector2(190, 104.965f);
             scrollViewRectTransform.offsetMin = new Vector2(-190.515f, -133.125f);
 
+            // Prevent window from scrolling horizontally.
+            scrollView.GetComponent<ScrollRect>().horizontal = false;
+
             // Add achievement parts
 
             // Remove text in content
