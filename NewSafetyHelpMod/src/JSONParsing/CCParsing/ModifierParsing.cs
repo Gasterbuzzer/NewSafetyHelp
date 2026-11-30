@@ -676,6 +676,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = false
             };
 
+            VariableChanged<bool> disableHintImageBackground = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
             /*
              * Entry
              */
@@ -1197,6 +1202,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "hint_for_day_align_left",
                 ref hintForTheDayAlignLeft);
 
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "disable_hint_image_background",
+                ref disableHintImageBackground);
+
             /*
              * Entry
              */
@@ -1379,6 +1387,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 AnimatedHintImageInverseTimeScale = animatedHintImageInverseTimeScale,
 
                 HintForTheDayAlignLeft = hintForTheDayAlignLeft,
+
+                DisableHintImageBackground = disableHintImageBackground,
 
                 EntryPlaceholderImage = entryPlaceholderImage,
 

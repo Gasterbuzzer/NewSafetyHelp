@@ -553,6 +553,11 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = false
         };
 
+        public VariableChanged<bool> DisableHintImageBackground = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
         /*
          * Entry
          */

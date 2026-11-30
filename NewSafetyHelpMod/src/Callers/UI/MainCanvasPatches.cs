@@ -735,9 +735,36 @@ namespace NewSafetyHelp.Callers.UI
                             MyImage.SetValue(hintImageBorderAdhereToColorPalette, hintImageBorderComponent);
                         }
 
+                        // Hint Image Background
+                        GameObject hintImageBackground = new GameObject("HintImageBackground");
+                        hintImageBackground.transform.SetParent(hintImageBorder.transform);
+
+                        RectTransform hintImageBackgroundRectTransform =
+                            hintImageBackground.AddComponent<RectTransform>();
+                        hintImageBackgroundRectTransform.localPosition = new Vector3(0, 0, 0);
+                        hintImageBackgroundRectTransform.sizeDelta = new Vector2(1, 1);
+
+                        (bool foundModifier, VariableChanged<bool> value) disableHintImageBackground =
+                            CustomCampaignGlobal.GetActiveModifierValue(c => c.DisableHintImageBackground,
+                                vCs => vCs.HasChanged);
+
+                        if (!disableHintImageBackground.foundModifier
+                            || !disableHintImageBackground.value.Data)
+                        {
+                            hintImageBackground.AddComponent<CanvasRenderer>();
+                            Image hintImageBackgroundComponent = hintImageBackground.AddComponent<Image>();
+
+                            // Adhere to color palette.
+                            AdhereToPalette hintImageBackgroundAdhereToColorPalette =
+                                hintImageBackground.AddComponent<AdhereToPalette>();
+                            hintImageBackgroundAdhereToColorPalette.colorSwatchInt = 0;
+
+                            MyImage.SetValue(hintImageBackgroundAdhereToColorPalette, hintImageBackgroundComponent);
+                        }
+
                         // Hint Image
                         GameObject hintImage = new GameObject("HintImage");
-                        hintImage.transform.SetParent(hintImageBorder.transform);
+                        hintImage.transform.SetParent(hintImageBackground.transform);
 
                         RectTransform hintImageRectTransform = hintImage.AddComponent<RectTransform>();
 
@@ -748,6 +775,13 @@ namespace NewSafetyHelp.Callers.UI
                         {
                             hintImageRectTransform.sizeDelta = new Vector2(scaleImageHint.value.Data,
                                 scaleImageHint.value.Data);
+
+                            if (!disableHintImageBackground.foundModifier
+                                || !disableHintImageBackground.value.Data)
+                            {
+                                hintImageBackgroundRectTransform.sizeDelta = new Vector2(scaleImageHint.value.Data,
+                                    scaleImageHint.value.Data);
+                            }
                         }
                         else
                         {
@@ -1291,7 +1325,7 @@ namespace NewSafetyHelp.Callers.UI
                                     vCs => vCs.HasChanged);
 
                             GameObject hintImageGameObject = hintParent.transform.Find("HintImageBorder")
-                                .Find("HintImage").gameObject;
+                                .Find("HintImageBackground").Find("HintImage").gameObject;
 
                             if (!animatedHintImage.foundModifier)
                             {
