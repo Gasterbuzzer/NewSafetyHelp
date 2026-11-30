@@ -101,7 +101,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             // Description
             if (descriptionTextMeshPro != null)
             {
-                if (!customAchievementToCheck.AchievementHidden)
+                if (!customAchievementToCheck.AchievementHidden || customAchievementToCheck.AchievementPreference.Value)
                 {
                     descriptionTextMeshPro.text = customAchievementToCheck.AchievementDescription;
                 }
@@ -128,7 +128,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             // Title
             if (titleTextMeshPro != null)
             {
-                if (!customAchievementToCheck.AchievementHidden)
+                if (!customAchievementToCheck.AchievementHidden || customAchievementToCheck.AchievementPreference.Value)
                 {
                     titleTextMeshPro.text = customAchievementToCheck.AchievementName;
                 }
