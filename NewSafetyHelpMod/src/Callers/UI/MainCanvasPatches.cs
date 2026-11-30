@@ -730,7 +730,7 @@ namespace NewSafetyHelp.Callers.UI
                             // Adhere to color palette.
                             AdhereToPalette hintImageBorderAdhereToColorPalette =
                                 hintImageBorder.AddComponent<AdhereToPalette>();
-                            hintImageBorderAdhereToColorPalette.colorSwatchInt = 2;
+                            hintImageBorderAdhereToColorPalette.colorSwatchInt = 3;
 
                             MyImage.SetValue(hintImageBorderAdhereToColorPalette, hintImageBorderComponent);
                         }

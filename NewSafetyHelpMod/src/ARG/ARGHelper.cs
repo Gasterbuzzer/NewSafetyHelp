@@ -39,9 +39,9 @@ namespace NewSafetyHelp.ARG
                 return;
             }
 
-            ARGAchievementSave.InitializeARGAchievements();
-
             ARGParsing.GetAllARGFiles(usermodFolder);
+
+            ARGAchievementSave.InitializeARGAchievements();
         }
 
         /// <summary>
@@ -104,6 +104,7 @@ namespace NewSafetyHelp.ARG
             ARGAchievements.CreateAchievementsIcon();
             AchievementPopupGUI.CreateDesktopAchievementPopup();
 
+            // Achievement Stuff
             ARGAchievements.AddAllARGAchievements();
 
             // Trigger day achievements here.

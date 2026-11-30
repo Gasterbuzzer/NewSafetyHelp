@@ -1,6 +1,5 @@
 ﻿using System;
 using MelonLoader;
-using NewSafetyHelp.ImportFiles;
 using NewSafetyHelp.LoggingSystem;
 
 namespace NewSafetyHelp.ARG.Achievements
@@ -48,76 +47,80 @@ namespace NewSafetyHelp.ARG.Achievements
              */
 
             // Days
-            TheStart = new CustomAchievement("The Start", "Complete Monday.", null,
-                ARGAchievementCategory);
+            TheStart = new CustomAchievement("The Start", "Complete Monday.",
+                ARGLoadedFiles.ARGAchievementIconTheStart, ARGAchievementCategory);
 
-            TheReturn = new CustomAchievement("The Return", "Complete Tuesday.", null,
-                ARGAchievementCategory);
+            TheReturn = new CustomAchievement("The Return", "Complete Tuesday.",
+                ARGLoadedFiles.ARGAchievementIconTheReturn, ARGAchievementCategory);
 
-            TheRespite = new CustomAchievement("The Respite", "Complete Wednesday.", null,
-                ARGAchievementCategory);
+            TheRespite = new CustomAchievement("The Respite", "Complete Wednesday.",
+                ARGLoadedFiles.ARGAchievementIconTheRespite, ARGAchievementCategory);
 
-            TheChorus = new CustomAchievement("The Chorus", "Complete Thursday.", null,
-                ARGAchievementCategory);
+            TheChorus = new CustomAchievement("The Chorus", "Complete Thursday.",
+                ARGLoadedFiles.ARGAchievementIconTheChorus, ARGAchievementCategory);
 
-            TheClimax = new CustomAchievement("The Climax", "Complete Friday.", EmbedLoader.AdminIcon,
-                ARGAchievementCategory);
+            TheClimax = new CustomAchievement("The Climax", "Complete Friday.",
+                ARGLoadedFiles.ARGAchievementIconTheClimax, ARGAchievementCategory);
 
             // Endings
             TheEndOfEverything = new CustomAchievement("The End Of Everything",
-                "Get the bad ending for Summer Support.", null, ARGAchievementCategory);
+                "Get the bad ending for Summer Support.",
+                ARGLoadedFiles.ARGAchievementIconTheEndOfEverything, ARGAchievementCategory);
 
             TheDeathOfDave = new CustomAchievement("The Death Of Dave",
-                "Get the good ending for Summer Support.", null, ARGAchievementCategory);
+                "Get the good ending for Summer Support.",
+                ARGLoadedFiles.ARGAchievementIconTheDeathOfDave, ARGAchievementCategory);
 
             // Performance in the Game
             TheGoldStandard = new CustomAchievement("The Gold Standard",
-                "Earn a gold star of safety.", null, ARGAchievementCategory);
+                "Earn a gold star of safety.", ARGLoadedFiles.ARGAchievementIconTheGoldStandard,
+                ARGAchievementCategory);
 
             TheWorstOfTheWorst = new CustomAchievement("The Worst Of The Worst", "Die.",
-                null, ARGAchievementCategory);
+                ARGLoadedFiles.ARGAchievementIconTheWorstOfTheWorst, ARGAchievementCategory);
 
             TheBestOfTheBest = new CustomAchievement("The Best Of The Best",
-                "Complete Summer Support with flawless accuracy.", null,
-                ARGAchievementCategory);
+                "Complete Summer Support with flawless accuracy.",
+                ARGLoadedFiles.ARGAchievementIconTheBestOfTheBest, ARGAchievementCategory);
 
             // Arcade Calls
             Critter101 = new CustomAchievement("Critter 101", "Complete 10 calls in Call Training",
-                null, ARGAchievementCategory);
+                ARGLoadedFiles.ARGAchievementIconCritter101, ARGAchievementCategory);
 
             ClockedIn = new CustomAchievement("Clocked In", "Complete 20 calls in Call Training.",
-                null, ARGAchievementCategory);
+                ARGLoadedFiles.ARGAchievementIconClockedIn, ARGAchievementCategory);
 
             DrSafety = new CustomAchievement("Dr. Safety", "Complete 30 calls in Call Training.",
-                null, ARGAchievementCategory);
+                ARGLoadedFiles.ARGAchievementIconDrSafety, ARGAchievementCategory);
 
             // In game events
-            FMinus = new CustomAchievement("F-", "Upset Detective Horus.", null,
-                ARGAchievementCategory);
+            FMinus = new CustomAchievement("F-", "Upset Detective Horus.",
+                ARGLoadedFiles.ARGAchievementIconFMinus, ARGAchievementCategory);
 
-            GoAway = new CustomAchievement("Go Away", "Hang up on Supervisor Dave.", null,
-                ARGAchievementCategory);
+            GoAway = new CustomAchievement("Go Away", "Hang up on Supervisor Dave.",
+                ARGLoadedFiles.ARGAchievementIconGoAway, ARGAchievementCategory);
 
             GoodRiddance = new CustomAchievement("Good Riddance", "Get David Baldina killed.",
-                null, ARGAchievementCategory);
+                ARGLoadedFiles.ARGAchievementIconGoodRiddance, ARGAchievementCategory);
 
             // Completionist
             EmployeeOfTheMonth = new CustomAchievement("Employee Of The Month",
-                "Unlock every standard achievement.", null, ARGAchievementCategory);
-
+                "Unlock every standard achievement.",
+                ARGLoadedFiles.ARGAchievementIconEmployeeOfTheMonth, ARGAchievementCategory);
 
             // ARG
             TWFuIG9uIHRoZSBTY3JlZW4 = new CustomAchievement("TWFuIG9uIHRoZSBTY3JlZW4",
-                "SGVhciB0aGUgY2FsbCBvZiBhIGdvZA==", null,
-                ARGAchievementCategory, true);
+                "SGVhciB0aGUgY2FsbCBvZiBhIGdvZA==",
+                ARGLoadedFiles.ARGAchievementIconTWFuIG9uIHRoZSBTY3JlZW4, ARGAchievementCategory, true);
 
             ArcanaMachinae = new CustomAchievement("Arcana Machinae",
-                "Gain entry to the ADMIN console.", EmbedLoader.AdminIcon,
+                "Gain entry to the ADMIN console.", ARGLoadedFiles.ARGAchievementIconArcanaMachinae,
                 ARGAchievementCategory, true);
 
             // All achievements
             EmployeeOfTheCentury = new CustomAchievement("Employee Of The Century",
-                "Unlock every achievement.", null, ARGAchievementCategory);
+                "Unlock every achievement.", ARGLoadedFiles.ARGAchievementIconEmployeeOfTheCentury,
+                ARGAchievementCategory);
         }
 
         /// <summary>
