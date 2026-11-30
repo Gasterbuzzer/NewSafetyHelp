@@ -62,7 +62,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
 
             GameObject programTitle = achievementWindow.transform.GetChild(0).GetChild(3).gameObject;
 
-            programTitle.GetComponent<TextMeshProUGUI>().text = "ACHIEVEMENT WINDOW";
+            programTitle.GetComponent<TextMeshProUGUI>().text = "ACHIEVEMENTS WINDOW";
 
             GameObject programLogo = achievementWindow.transform.GetChild(0).GetChild(2).gameObject;
 
