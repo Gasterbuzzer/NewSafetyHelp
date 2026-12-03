@@ -337,6 +337,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             bool artbookAlwaysActive = false;
             bool arcadeAlwaysActive = false;
 
+            bool arcadeUnlockOnGameBeaten = false;
+
             bool disableDefaultVideos = true;
 
             bool alwaysSkipCallButton = false;
@@ -400,7 +402,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             {
                 Data = true
             };
-            
+
             VariableChanged<bool> arcadeStartTimerOnHold = new VariableChanged<bool>
             {
                 Data = false
@@ -509,10 +511,14 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
             ParsingHelper.TryAssign(jObjectParsed, "always_randomize_music", ref useRandomMusic);
             ParsingHelper.TryAssign(jObjectParsed, "remove_default_music", ref removeDefaultMusic);
+
             ParsingHelper.TryAssign(jObjectParsed, "entry_browser_always_active", ref entryBrowserAlwaysActive);
             ParsingHelper.TryAssign(jObjectParsed, "scorecard_always_active", ref scorecardAlwaysActive);
             ParsingHelper.TryAssign(jObjectParsed, "artbook_always_active", ref artbookAlwaysActive);
             ParsingHelper.TryAssign(jObjectParsed, "arcade_always_active", ref arcadeAlwaysActive);
+
+            ParsingHelper.TryAssign(jObjectParsed, "arcade_unlock_on_game_beaten", ref arcadeUnlockOnGameBeaten);
+
             ParsingHelper.TryAssign(jObjectParsed, "always_show_skip_call_wait_time", ref alwaysSkipCallButton);
             ParsingHelper.TryAssign(jObjectParsed, "rename_main_game_desktop_icon", ref renameMainProgram);
             ParsingHelper.TryAssign(jObjectParsed, "disable_main_campaign_videos", ref disableDefaultVideos);
@@ -593,7 +599,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_do_not_interrupt_song_when_caller_changes",
                 ref arcadeMusicPlayThrough);
-            
+
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_start_timer_on_hold",
                 ref arcadeStartTimerOnHold);
 
@@ -636,6 +642,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 ScorecardAlwaysActive = scorecardAlwaysActive,
                 ArtbookAlwaysActive = artbookAlwaysActive,
                 ArcadeAlwaysActive = arcadeAlwaysActive,
+
+                ArcadeUnlockOnGameBeaten = arcadeUnlockOnGameBeaten,
 
                 DisableAllDefaultVideos = disableDefaultVideos,
 

@@ -202,6 +202,8 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
         public bool ArtbookAlwaysActive = false;
         public bool ArcadeAlwaysActive = false;
 
+        public bool ArcadeUnlockOnGameBeaten = false;
+
         // Program rename.
         public string RenameMainGameDesktopIcon = null; // If not empty, it renames the main game desktop icon.
 

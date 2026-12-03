@@ -66,6 +66,9 @@ namespace NewSafetyHelp.CustomCampaignSystem.Desktop
                                 break;
                         }
 
+                        LoggingHelper.DebugLog($"Custom Unlock Condition, outcome: '{switchOutcome}'. " +
+                                               $"(Modifier applied: '{modifierApplied}')");
+
                         if (switchOutcome)
                         {
                             return false;
@@ -240,9 +243,10 @@ namespace NewSafetyHelp.CustomCampaignSystem.Desktop
                         // The save manager is valid (not null) or 
                         // We have beaten the game (finished it)
                         // Or if we are in the DLC, and it only unlocks for the DLC.
-                        if (!__instance.beatGameUnlock || !(bool)GlobalVariables.saveManagerScript ||
-                            GlobalVariables.saveManagerScript.savedGameFinished >= 1 ||
-                            __instance.xmasUnlock && GlobalVariables.isXmasDLC)
+                        if (!__instance.beatGameUnlock
+                            || !(bool)GlobalVariables.saveManagerScript
+                            || GlobalVariables.saveManagerScript.savedGameFinished >= 1
+                            || __instance.xmasUnlock && GlobalVariables.isXmasDLC)
                         {
                             LoggingHelper.DebugLog(() =>
                                 $"GameObject '{__instance.gameObject.name}' is unlocked! " +
@@ -424,6 +428,12 @@ namespace NewSafetyHelp.CustomCampaignSystem.Desktop
                 {
                     LoggingHelper.CampaignNullError();
                     return false;
+                }
+
+                if (!currentCampaign.ArcadeUnlockOnGameBeaten && __instance.beatGameUnlock)
+                {
+                    __instance.beatGameUnlock = false;
+                    modifierApplied = true;
                 }
 
                 bool arcadeEnabled = false;
