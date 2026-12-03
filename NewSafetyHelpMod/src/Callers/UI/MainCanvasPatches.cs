@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using MelonLoader;
 using NewSafetyHelp.ARG;
 using NewSafetyHelp.ARG.Achievements;
 using NewSafetyHelp.Audio.Music.Arcade;
@@ -1236,6 +1237,8 @@ namespace NewSafetyHelp.Callers.UI
                 MainCanvasBehavior mainCanvasBehavior = __instance;
                 mainCanvasBehavior.clockedOut = false;
 
+                // In case the intermission music is playing, we stop it.
+                MelonCoroutines.Start(IntermissionMusicHelper.StopIntermissionMusic());
                 IntermissionMusicHelper.StopIntermissionMusicRoutine();
 
                 // Disable Hint

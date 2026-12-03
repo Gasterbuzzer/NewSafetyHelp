@@ -548,6 +548,7 @@ namespace NewSafetyHelp.Callers.Answer
                         {
                             if (customCampaign.CustomIntermissionMusic.Count >= 0)
                             {
+                                LoggingHelper.DebugLog("Dynamic caller called, playing intermission music now.");
                                 IntermissionMusicHelper.PlayIntermissionMusic();
                             }
                         }

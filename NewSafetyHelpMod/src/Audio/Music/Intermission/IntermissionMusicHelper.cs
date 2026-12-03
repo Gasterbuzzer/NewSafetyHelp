@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using MelonLoader;
 using NewSafetyHelp.Audio.Music.Data;
+using NewSafetyHelp.Callers.UI;
 using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
 using NewSafetyHelp.LoggingSystem;
@@ -31,6 +32,12 @@ namespace NewSafetyHelp.Audio.Music.Intermission
             if (MyMusicSource == null)
             {
                 LoggingHelper.ReflectionError(nameof(MyMusicSource));
+                return;
+            }
+
+            if (MainCanvasPatches.EndDayRoutinePatch.IsDayEnding)
+            {
+                LoggingHelper.DebugLog("Not playing intermission music as day is ending...");
                 return;
             }
 
