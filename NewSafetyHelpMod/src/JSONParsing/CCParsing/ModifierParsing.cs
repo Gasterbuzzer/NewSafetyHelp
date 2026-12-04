@@ -153,6 +153,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
              */
             List<int> unlockDays = null; // When the modifier is unlocked. If null, it is a general modifier.
             bool onlyIfGameFinished = false;
+            bool onlyIfGameIsFinishedIgnoringReset = false;
 
             /*
              * Username Section (Desktop username)
@@ -723,6 +724,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
             ParsingHelper.TryAssign(jObjectParsed, "only_if_game_beaten", ref onlyIfGameFinished);
 
+            ParsingHelper.TryAssign(jObjectParsed, "only_if_game_beaten_ignoring_reset",
+                ref onlyIfGameIsFinishedIgnoringReset);
+
             if (jObjectParsed.TryGetValue("unlock_day", out JToken unlockDayValue))
             {
                 if (unlockDayValue.Type == JTokenType.Integer)
@@ -1235,6 +1239,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
                 UnlockDays = unlockDays,
                 OnlyIfGameFinished = onlyIfGameFinished,
+                OnlyIfGameIsFinishedIgnoringReset = onlyIfGameIsFinishedIgnoringReset,
 
                 UsernameText = username,
 

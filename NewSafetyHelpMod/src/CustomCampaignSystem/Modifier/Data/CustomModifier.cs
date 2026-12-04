@@ -18,6 +18,9 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
         // If the modifier should only work if the game was finished.
         public bool OnlyIfGameFinished = false;
 
+        // Similar to the above, just that this one ignores save resets.
+        public bool OnlyIfGameIsFinishedIgnoringReset = false;
+
         /*
          * Username Section (Desktop username)
          */

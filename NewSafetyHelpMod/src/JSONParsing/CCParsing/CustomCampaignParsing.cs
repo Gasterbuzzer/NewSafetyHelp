@@ -126,34 +126,65 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             {
                 new ModifierSource
                 {
-                    ModifierName = "General Modifier",
+                    ModifierName = "General Modifier (No unlock days)",
                     RequirementForAddingToModifierList = modifier =>
-                        modifier.UnlockDays == null && !modifier.OnlyIfGameFinished
+                        modifier.UnlockDays == null
+                        && !modifier.OnlyIfGameFinished
+                        && !modifier.OnlyIfGameIsFinishedIgnoringReset
                 },
 
                 new ModifierSource
                 {
-                    ModifierName = "General Modifier when game is finished.",
-                    SourceCondition = c => c.SavedGameFinished == 1 || c.SavedGameFinishedDisplay == 1,
+                    ModifierName = "General Modifier when game is finished. (No unlock days)",
+                    SourceCondition = c => c.SavedGameFinishedDisplay == 1,
                     RequirementForAddingToModifierList =
-                        modifier => modifier.UnlockDays == null && modifier.OnlyIfGameFinished
+                        modifier => modifier.UnlockDays == null
+                                    && modifier.OnlyIfGameFinished
+                                    && !modifier.OnlyIfGameIsFinishedIgnoringReset
+                },
+
+                new ModifierSource
+                {
+                    ModifierName = "General Modifier when game is finished even on reset. (No unlock days)",
+                    SourceCondition = c => c.SavedGameFinished == 1,
+                    RequirementForAddingToModifierList =
+                        modifier => modifier.UnlockDays == null
+                                    && !modifier.OnlyIfGameFinished
+                                    && modifier.OnlyIfGameIsFinishedIgnoringReset
                 },
 
                 new ModifierSource
                 {
                     ModifierName = "Day Modifier",
                     RequirementForAddingToModifierList =
-                        modifier => modifier.UnlockDays != null && !modifier.OnlyIfGameFinished,
+                        modifier => modifier.UnlockDays != null
+                                    && !modifier.OnlyIfGameFinished
+                                    && !modifier.OnlyIfGameIsFinishedIgnoringReset,
+                    ModifierExtraSelectionCondition = modifier =>
+                        modifier.UnlockDays != null
+                        && modifier.UnlockDays.Contains(GlobalVariables.currentDay)
+                },
+
+                new ModifierSource
+                {
+                    ModifierName = "Day Modifier when the game is finished. (With unlock days)",
+                    SourceCondition = c => c.SavedGameFinishedDisplay == 1,
+                    RequirementForAddingToModifierList =
+                        modifier => modifier.UnlockDays != null
+                                    && modifier.OnlyIfGameFinished
+                                    && !modifier.OnlyIfGameIsFinishedIgnoringReset,
                     ModifierExtraSelectionCondition = modifier =>
                         modifier.UnlockDays != null && modifier.UnlockDays.Contains(GlobalVariables.currentDay)
                 },
 
                 new ModifierSource
                 {
-                    ModifierName = "Day Modifier when the game is finished.",
-                    SourceCondition = c => c.SavedGameFinished == 1 || c.SavedGameFinishedDisplay == 1,
+                    ModifierName = "Day Modifier when the game is finished even on reset. (With unlock days)",
+                    SourceCondition = c => c.SavedGameFinished == 1,
                     RequirementForAddingToModifierList =
-                        modifier => modifier.UnlockDays != null && modifier.OnlyIfGameFinished,
+                        modifier => modifier.UnlockDays != null
+                                    && modifier.OnlyIfGameFinished
+                                    && modifier.OnlyIfGameIsFinishedIgnoringReset,
                     ModifierExtraSelectionCondition = modifier =>
                         modifier.UnlockDays != null && modifier.UnlockDays.Contains(GlobalVariables.currentDay)
                 }
@@ -175,20 +206,28 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
                         if (missingModifier.UnlockDays == null)
                         {
-                            if (!missingModifier.OnlyIfGameFinished)
+                            if (missingModifier.OnlyIfGameFinished)
                             {
-                                customCampaign.ModifierSources[0].Modifiers.Add(missingModifier);
+                                customCampaign.ModifierSources[1].Modifiers.Add(missingModifier);
+                            }
+                            else if (missingModifier.OnlyIfGameIsFinishedIgnoringReset)
+                            {
+                                customCampaign.ModifierSources[2].Modifiers.Add(missingModifier);
                             }
                             else
                             {
-                                customCampaign.ModifierSources[1].Modifiers.Add(missingModifier);
+                                customCampaign.ModifierSources[0].Modifiers.Add(missingModifier);
                             }
                         }
                         else
                         {
-                            if (!missingModifier.OnlyIfGameFinished)
+                            if (missingModifier.OnlyIfGameFinished)
                             {
-                                customCampaign.ModifierSources[2].Modifiers.Add(missingModifier);
+                                customCampaign.ModifierSources[4].Modifiers.Add(missingModifier);
+                            }
+                            else if (missingModifier.OnlyIfGameIsFinishedIgnoringReset)
+                            {
+                                customCampaign.ModifierSources[5].Modifiers.Add(missingModifier);
                             }
                             else
                             {
