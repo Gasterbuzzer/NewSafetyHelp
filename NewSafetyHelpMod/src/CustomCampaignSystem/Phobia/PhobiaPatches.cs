@@ -40,7 +40,7 @@ namespace NewSafetyHelp.CustomCampaignSystem.Phobia
 
                 EntryMetadata entry = CustomCampaignGlobal.GetEntryFromActiveCampaign(profile.monsterName);
 
-                if (entry.CustomPhobias.HasChanged)
+                if (entry != null && entry.CustomPhobias != null && entry.CustomPhobias.HasChanged)
                 {
                     HashSet<string> entryPhobias = new HashSet<string>(
                         entry.CustomPhobias.Data,
