@@ -160,7 +160,7 @@ namespace NewSafetyHelp.JSONParsing.ParsingHelpers
         /// <param name="accuracyCheckTypesKey">Key for the different check types.</param>
         public static void TryAssignListGeneralAccuracyType(JObject jObjectParsed, ref List<GeneralAccuracyType> target,
             ref bool isUsingOldSystem,
-            string requiredAccuracyKey = "email_required_accuracy", string accuracyDaysKey = "email_accuracy_days", 
+            string requiredAccuracyKey = "email_required_accuracy", string accuracyDaysKey = "email_accuracy_days",
             string accuracyCheckTypesKey = "email_accuracy_check_type")
         {
             isUsingOldSystem = true;
@@ -187,7 +187,7 @@ namespace NewSafetyHelp.JSONParsing.ParsingHelpers
                 accuracyCheckTypesKey, ref accuracyCheckType);
 
             if (hasOnlyOneAccuracyCheckType != null
-                && (bool) !hasOnlyOneAccuracyCheckType
+                && (bool)!hasOnlyOneAccuracyCheckType
                 && accuracyRequiredList.Count != accuracyCheckType.Count)
             {
                 if (accuracyRequiredList.Count < accuracyCheckType.Count)
@@ -222,7 +222,7 @@ namespace NewSafetyHelp.JSONParsing.ParsingHelpers
 
                 if (hasOnlyOneAccuracyCheckType != null)
                 {
-                    if ((bool)hasOnlyOneAccuracyCheckType 
+                    if ((bool)hasOnlyOneAccuracyCheckType
                         && accuracyCheckType.Count > 0)
                     {
                         newAccuracyType.AccuracyCheck = TryAssignSingleAccuracyType(accuracyCheckType[0]);
@@ -241,7 +241,7 @@ namespace NewSafetyHelp.JSONParsing.ParsingHelpers
                         }
                     }
                 }
-                
+
                 if (hasOnlyOneAccuracyDay != null)
                 {
                     if ((bool)hasOnlyOneAccuracyDay && differentAccuracyDays.Count > 0)

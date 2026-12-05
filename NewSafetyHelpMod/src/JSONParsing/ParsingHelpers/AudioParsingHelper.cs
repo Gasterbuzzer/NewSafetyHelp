@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using MelonLoader;
 using NewSafetyHelp.Audio;
@@ -236,6 +237,69 @@ namespace NewSafetyHelp.JSONParsing.ParsingHelpers
             {
                 target.Data = jsonFolderPath + "\\" + audioPath;
                 target.HasChanged = true;
+            }
+        }
+
+        /// <summary>
+        /// Attempts to assign the audio file path to the target string. But only if the audio file exists.
+        /// This version also handles changed variables.
+        /// </summary>
+        /// <param name="jObjectParsed">JSON Object where the key is found.</param>
+        /// <param name="key">Key to be found.</param>
+        /// <param name="target">Target to write the value to.</param>
+        /// <param name="jsonFolderPath">Path to where the JSON is located.</param>
+        /// <param name="usermodFolderPath">Path to the parent usermod folder.</param>
+        /// <param name="nameOfTarget">(Optional) Provide the name of the target (For example for a custom caller).
+        /// Used to display errors.</param>
+        public static void TryAssignAudioPathsListWithChangedBool(JObject jObjectParsed, string key,
+            ref VariableChanged<List<string>> target, string jsonFolderPath, string usermodFolderPath,
+            string nameOfTarget = null)
+        {
+            VariableChanged<List<string>> audioPaths = new VariableChanged<List<string>>
+            {
+                Data = new List<string>()
+            };
+
+            ParsingHelper.TryAssignListOrSingleElementVariableChanged(jObjectParsed, key, ref audioPaths);
+
+            if (!audioPaths.HasChanged || audioPaths.Data.Count <= 0)
+            {
+                return;
+            }
+
+            for (int i = audioPaths.Data.Count - 1; i >= 0; i--)
+            {
+                if (!File.Exists(audioPaths.Data[i]))
+                {
+                    if (!File.Exists(jsonFolderPath + "\\" + audioPaths.Data[i]))
+                    {
+                        if (!File.Exists(usermodFolderPath + "\\" + audioPaths.Data[i]))
+                        {
+                            LoggingHelper.WarningLog($"Could not find provided audio file for key '{key}' at " +
+                                                     $"'{jsonFolderPath}' or '{usermodFolderPath}' (For audio '{audioPaths.Data[i]}').");
+                            if (nameOfTarget != null)
+                            {
+                                LoggingHelper.WarningLog($"For '{nameOfTarget}'.");
+                            }
+
+                            audioPaths.Data.RemoveAt(i);
+                        }
+                        else
+                        {
+                            audioPaths.Data[i] = usermodFolderPath + "\\" + audioPaths.Data[i];
+                        }
+                    }
+                    else
+                    {
+                        audioPaths.Data[i] = jsonFolderPath + "\\" + audioPaths.Data[i];
+                    }
+                }
+            }
+
+            if (audioPaths.Data.Count > 0)
+            {
+                target.HasChanged = true;
+                target.Data = audioPaths.Data;
             }
         }
     }

@@ -1059,9 +1059,20 @@ namespace NewSafetyHelp.Callers.UI
                     {
                         CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
 
+                        (bool foundModifier, VariableChanged<List<RichAudioClip>> value) customArcadeMusic =
+                            CustomCampaignGlobal.GetActiveModifierValue(c => c.CustomArcadeMusic,
+                                vCb => vCb.HasChanged);
+
                         if (customCampaign.ArcadeMusic.Count > 0
                             && customCampaign.ArcadeMusicPlayThrough.HasChanged
                             && customCampaign.ArcadeMusicPlayThrough.Data)
+                        {
+                            mainCanvasBehavior.StartCoroutine(
+                                ArcadeMusicHelper.PlayPassthroughMusicArcade(customCampaign,
+                                    customCampaign.ArcadeMusic));
+                        }
+                        else if (customArcadeMusic.foundModifier
+                                 && customArcadeMusic.value.Data.Count > 0)
                         {
                             mainCanvasBehavior.StartCoroutine(
                                 ArcadeMusicHelper.PlayPassthroughMusicArcade(customCampaign,

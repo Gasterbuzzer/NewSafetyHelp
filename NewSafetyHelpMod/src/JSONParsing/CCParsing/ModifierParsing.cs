@@ -101,6 +101,25 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 },
                 jsonFolderPath, customModifier.ClockInAudiosCompressed, "in_game_logo_fade_in_sound");
 
+            /*
+             * Arcade Music
+             */
+            if (customModifier.CustomArcadeMusicPaths.HasChanged)
+            {
+                for (int i = 0; i < customModifier.CustomArcadeMusicPaths.Data.Count; i++)
+                {
+                    AudioParsingHelper.UpdateAudioAtLocation(jObjectParsed,
+                        customModifier.CustomArcadeMusicPaths.Data[i],
+                        clip =>
+                        {
+                            customModifier.CustomArcadeMusic.Data.Add(clip);
+
+                            customModifier.CustomArcadeMusic.HasChanged = true;
+                        },
+                        jsonFolderPath, customModifier.CompressModifierArcadeMusic, "arcade_simple_music_list");
+                }
+            }
+
             // Add to correct campaign.
             CustomCampaign customCampaign = CustomCampaignGlobal.GetNamedCustomCampaign(customCampaignName);
 
@@ -264,6 +283,21 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             VariableChanged<bool> displayArcadeOnDesktop = new VariableChanged<bool>
             {
                 Data = false
+            };
+
+            // The same as proving arcade music through a single file, but this makes it easier with less control.
+            // This will simply be added to the end of the "chances" list.
+
+            bool compressModifierArcadeMusic = true;
+
+            VariableChanged<List<string>> customArcadeMusicPaths = new VariableChanged<List<string>>
+            {
+                Data = new List<string>()
+            };
+
+            VariableChanged<List<RichAudioClip>> customArcadeMusic = new VariableChanged<List<RichAudioClip>>
+            {
+                Data = new List<RichAudioClip>()
             };
 
             // (Scorecard) Weekly Report Icon on Desktop
@@ -950,6 +984,13 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ImageParsingHelper.TryAssignSpriteChanged(jObjectParsed, "desktop_arcade_image_name",
                 ref arcadeIcon, jsonFolderPath, usermodFolderPath, customCampaignName);
 
+            ParsingHelper.TryAssign(jObjectParsed, "modifier_arcade_compress_music",
+                ref compressModifierArcadeMusic);
+
+            AudioParsingHelper.TryAssignAudioPathsListWithChangedBool(jObjectParsed, "arcade_simple_music_list",
+                ref customArcadeMusicPaths, jsonFolderPath, usermodFolderPath,
+                "Simple Modifier Arcade Music List");
+
             /*
              * Scorecard
              */
@@ -1291,6 +1332,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 ArcadeIcon = arcadeIcon,
                 ArcadeRename = arcadeRename,
                 DisplayArcadeOnDesktop = displayArcadeOnDesktop,
+                CompressModifierArcadeMusic = compressModifierArcadeMusic,
+                CustomArcadeMusicPaths = customArcadeMusicPaths,
+                CustomArcadeMusic = customArcadeMusic,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,

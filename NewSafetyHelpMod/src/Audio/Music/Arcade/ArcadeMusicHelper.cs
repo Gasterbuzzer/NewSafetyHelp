@@ -1,7 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using NewSafetyHelp.Audio.Music.Data;
+using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
+using NewSafetyHelp.CustomCampaignSystem.Modifier.Data;
 using NewSafetyHelp.LoggingSystem;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -29,21 +31,37 @@ namespace NewSafetyHelp.Audio.Music.Arcade
             CreateArcadeMusicPlayer();
 
             bool playArcadeMusic = false;
+            bool playArcadeMusicFromModifier = false;
 
             while (true)
             {
                 int chosenMusicIndex = MusicHelper.ChoseArcadeMusic(customCampaign.ArcadeMusic.Count,
                     previousMusicIndex,
-                    ref playArcadeMusic);
+                    ref playArcadeMusic, ref playArcadeMusicFromModifier);
 
                 if (!playArcadeMusic)
                 {
                     yield break;
                 }
 
-                if (customArcadeMusicList.Count > 0
-                    && chosenMusicIndex < customArcadeMusicList.Count
-                    && customArcadeMusicList[chosenMusicIndex].MusicClip != null)
+                if (playArcadeMusicFromModifier)
+                {
+                    (bool foundModifier, VariableChanged<List<RichAudioClip>> value) customArcadeMusic =
+                        CustomCampaignGlobal.GetActiveModifierValue(c => c.CustomArcadeMusic,
+                            vCb => vCb.HasChanged);
+
+                    if (customArcadeMusic.foundModifier
+                        && customArcadeMusic.value.Data.Count > 0
+                        && chosenMusicIndex < customArcadeMusic.value.Data.Count
+                        && customArcadeMusic.value.Data[chosenMusicIndex] != null)
+                    {
+                        previousMusicIndex = chosenMusicIndex;
+                        PlayArcadeMusic(customArcadeMusic.value.Data[chosenMusicIndex].clip);
+                    }
+                }
+                else if (customArcadeMusicList.Count > 0
+                         && chosenMusicIndex < customArcadeMusicList.Count
+                         && customArcadeMusicList[chosenMusicIndex].MusicClip != null)
                 {
                     previousMusicIndex = chosenMusicIndex;
                     PlayArcadeMusic(customArcadeMusicList[chosenMusicIndex].MusicClip.clip);

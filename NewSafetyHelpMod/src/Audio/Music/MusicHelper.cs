@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using NewSafetyHelp.Audio.Music.Data;
+using NewSafetyHelp.CustomCampaignSystem;
+using NewSafetyHelp.CustomCampaignSystem.Modifier.Data;
 using NewSafetyHelp.LoggingSystem;
 using UnityEngine;
 
@@ -200,11 +202,25 @@ namespace NewSafetyHelp.Audio.Music
         /// <param name="customArcadeMusicAmount">Amount of arcade custom music in the custom campaign.</param>
         /// <param name="previousMusicIndex">The index of the previously played music clip.</param>
         /// <param name="playArcadeMusic">(Reference) If to play the arcade music.</param>
+        /// <param name="modifierMusicWasChosen">(Reference) If modifier music was chosen instead.</param>
         /// <returns>(int) Index of the music to be played.</returns>
         public static int ChoseArcadeMusic(int customArcadeMusicAmount, int previousMusicIndex,
-            ref bool playArcadeMusic)
+            ref bool playArcadeMusic, ref bool modifierMusicWasChosen)
         {
             int chosenMusicIndex = 0;
+            int customArcadeMusicCustomCampaignDefinedAmount = customArcadeMusicAmount;
+
+            if (CustomCampaignGlobal.InCustomCampaign)
+            {
+                (bool foundModifier, VariableChanged<List<RichAudioClip>> value) customArcadeMusic =
+                    CustomCampaignGlobal.GetActiveModifierValue(c => c.CustomArcadeMusic,
+                        vCb => vCb.HasChanged);
+
+                if (customArcadeMusic.foundModifier && customArcadeMusic.value.Data.Count > 0)
+                {
+                    customArcadeMusicAmount += customArcadeMusic.value.Data.Count;
+                }
+            }
 
             if (customArcadeMusicAmount >= 0)
             {
@@ -216,6 +232,13 @@ namespace NewSafetyHelp.Audio.Music
                 {
                     chosenMusicIndex = Random.Range(0, customArcadeMusicAmount);
                 }
+
+                // We choose modifier music
+                if (chosenMusicIndex >= customArcadeMusicCustomCampaignDefinedAmount)
+                {
+                    modifierMusicWasChosen = true;
+                    chosenMusicIndex -= customArcadeMusicCustomCampaignDefinedAmount;
+                }
             }
 
             if (playArcadeMusic)
@@ -224,6 +247,11 @@ namespace NewSafetyHelp.Audio.Music
                     $"Chose to play the arcade music track: '{chosenMusicIndex}' with the previous being '{previousMusicIndex}'. " +
                     $"(Amount of arcade clips: '{customArcadeMusicAmount}') " +
                     $"(Current day: '{GlobalVariables.currentDay}').", LoggingHelper.LoggingCategory.ARCADE);
+
+                if (modifierMusicWasChosen)
+                {
+                    LoggingHelper.DebugLog("Chosen music is from a modifier.", LoggingHelper.LoggingCategory.ARCADE);
+                }
             }
 
             return chosenMusicIndex;
@@ -237,23 +265,52 @@ namespace NewSafetyHelp.Audio.Music
         /// <param name="customArcadeMusicList">List of all custom arcade music available to be played.</param>
         /// <param name="chosenMusicIndex">Index of the chosen music.</param>
         /// <param name="playCustomMusic">If to play music from the custom campaign list or from the base game.</param>
-        /// <param name="playArcadeMusic">If to play arcade music from the custom campaign list-</param>
+        /// <param name="playArcadeMusic">If to play arcade music from the custom campaign list.</param>
+        /// <param name="playArcadeMusicFromModifier">If to play arcade music from the modifier.</param>
         /// <param name="removeDefaultMusic">If we remove the base game music.
         /// Ergo only play custom campaign music if this is enabled.</param>
         /// <param name="playThroughMusic">If the arcade music is play through, meaning it won't be stopped.</param>
         public static void PlayMusicInCustomCampaign(MusicController __instance, ref List<CustomMusic> customMusicList,
             ref List<CustomMusic> customArcadeMusicList, int chosenMusicIndex, bool playCustomMusic,
-            bool playArcadeMusic, bool removeDefaultMusic, bool playThroughMusic)
+            bool playArcadeMusic, bool playArcadeMusicFromModifier, bool removeDefaultMusic, bool playThroughMusic)
         {
             if (GlobalVariables.arcadeMode
                 && playArcadeMusic
                 && !playThroughMusic)
             {
-                if (customArcadeMusicList.Count > 0
-                    && chosenMusicIndex < customArcadeMusicList.Count
-                    && customArcadeMusicList[chosenMusicIndex].MusicClip != null)
+                LoggingHelper.DebugLog("Choosing to play custom arcade music.",
+                    LoggingHelper.LoggingCategory.ARCADE);
+
+                if (playArcadeMusicFromModifier)
                 {
+                    (bool foundModifier, VariableChanged<List<RichAudioClip>> value) customArcadeMusic =
+                        CustomCampaignGlobal.GetActiveModifierValue(c => c.CustomArcadeMusic,
+                            vCb => vCb.HasChanged);
+
+                    if (customArcadeMusic.foundModifier
+                        && customArcadeMusic.value.Data.Count > 0
+                        && chosenMusicIndex < customArcadeMusic.value.Data.Count
+                        && customArcadeMusic.value.Data[chosenMusicIndex] != null)
+                    {
+                        LoggingHelper.DebugLog(() => "Choosing to play custom arcade " +
+                                                     $"music from modifier with index '{chosenMusicIndex}'.",
+                            LoggingHelper.LoggingCategory.ARCADE);
+                        __instance.StartMusic(customArcadeMusic.value.Data[chosenMusicIndex]);
+                    }
+                }
+                else if (customArcadeMusicList.Count > 0
+                         && chosenMusicIndex < customArcadeMusicList.Count
+                         && customArcadeMusicList[chosenMusicIndex].MusicClip != null)
+                {
+                    LoggingHelper.DebugLog(() => "Choosing to play custom arcade " +
+                                                 $"music from custom campaign with index '{chosenMusicIndex}'.",
+                        LoggingHelper.LoggingCategory.ARCADE);
                     __instance.StartMusic(customArcadeMusicList[chosenMusicIndex].MusicClip);
+                }
+                else
+                {
+                    LoggingHelper.DebugLog("No valid arcade music found. Not playing anything.",
+                        LoggingHelper.LoggingCategory.ARCADE);
                 }
 
                 return;

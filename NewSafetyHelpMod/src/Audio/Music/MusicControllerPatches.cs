@@ -53,6 +53,7 @@ namespace NewSafetyHelp.Audio.Music
                 int chosenMusicIndex = 0;
                 bool playCustomMusic = false;
                 bool playArcadeMusic = false;
+                bool playArcadeMusicFromModifier = false;
 
                 List<CustomMusic> customMusicList = new List<CustomMusic>();
                 List<CustomMusic> customArcadeMusicList = new List<CustomMusic>();
@@ -111,7 +112,7 @@ namespace NewSafetyHelp.Audio.Music
                             int previousMusicIndex = (int)PreviousHoldMusicIndex.GetValue(__instance);
 
                             chosenMusicIndex = MusicHelper.ChoseArcadeMusic(customCampaign.ArcadeMusic.Count,
-                                previousMusicIndex, ref playArcadeMusic);
+                                previousMusicIndex, ref playArcadeMusic, ref playArcadeMusicFromModifier);
                         }
                     }
                     else
@@ -164,8 +165,8 @@ namespace NewSafetyHelp.Audio.Music
                     }
 
                     MusicHelper.PlayMusicInCustomCampaign(__instance, ref customMusicList, ref customArcadeMusicList,
-                        chosenMusicIndex, playCustomMusic, playArcadeMusic, customCampaign.RemoveDefaultMusic,
-                        customCampaign.ArcadeMusicPlayThrough.Data);
+                        chosenMusicIndex, playCustomMusic, playArcadeMusic, playArcadeMusicFromModifier,
+                        customCampaign.RemoveDefaultMusic, customCampaign.ArcadeMusicPlayThrough.Data);
                 }
 
                 return false; // Skip function with false.

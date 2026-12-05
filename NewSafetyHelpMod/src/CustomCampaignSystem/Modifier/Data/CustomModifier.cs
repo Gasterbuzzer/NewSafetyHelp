@@ -145,6 +145,21 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = false
         };
 
+        // The same as proving arcade music through a single file, but this makes it easier with less control.
+        // This will simply be added to the end of the "chances" list.
+
+        public bool CompressModifierArcadeMusic = true;
+
+        public VariableChanged<List<string>> CustomArcadeMusicPaths = new VariableChanged<List<string>>
+        {
+            Data = new List<string>()
+        };
+
+        public VariableChanged<List<RichAudioClip>> CustomArcadeMusic = new VariableChanged<List<RichAudioClip>>
+        {
+            Data = new List<RichAudioClip>()
+        };
+
         // Scorecard: Weekly Report Icon on Desktop
         public VariableChanged<Sprite> ScorecardIcon = new VariableChanged<Sprite>();
         public VariableChanged<Sprite> ApplicationScorecardIcon = new VariableChanged<Sprite>();
