@@ -172,10 +172,6 @@ namespace NewSafetyHelp.ARG.Achievements
                 && ARGAchievementSave.Critter101.AchievementPreference.Value
                 && ARGAchievementSave.ClockedIn.AchievementPreference.Value
                 && ARGAchievementSave.DrSafety.AchievementPreference.Value
-                //
-                && ARGAchievementSave.FMinus.AchievementPreference.Value
-                && ARGAchievementSave.GoAway.AchievementPreference.Value
-                && ARGAchievementSave.GoodRiddance.AchievementPreference.Value
                )
             {
                 UnlockAchievement(ARGAchievementSave.EmployeeOfTheMonth);

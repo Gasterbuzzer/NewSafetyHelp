@@ -62,7 +62,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
 
             GameObject programTitle = achievementWindow.transform.GetChild(0).GetChild(3).gameObject;
 
-            programTitle.GetComponent<TextMeshProUGUI>().text = "ACHIEVEMENTS WINDOW";
+            programTitle.GetComponent<TextMeshProUGUI>().text = "ACHIEVEMENT TRACKER";
 
             GameObject programLogo = achievementWindow.transform.GetChild(0).GetChild(2).gameObject;
 
@@ -313,11 +313,11 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             CreateAchievementInAchievementList(ARGAchievementSave.ClockedIn);
             CreateAchievementInAchievementList(ARGAchievementSave.DrSafety);
 
+            CreateAchievementInAchievementList(ARGAchievementSave.EmployeeOfTheMonth);
+
             CreateAchievementInAchievementList(ARGAchievementSave.FMinus);
             CreateAchievementInAchievementList(ARGAchievementSave.GoAway);
             CreateAchievementInAchievementList(ARGAchievementSave.GoodRiddance);
-
-            CreateAchievementInAchievementList(ARGAchievementSave.EmployeeOfTheMonth);
 
             CreateAchievementInAchievementList(ARGAchievementSave.TWFuIG9uIHRoZSBTY3JlZW4);
             CreateAchievementInAchievementList(ARGAchievementSave.ArcanaMachinae);

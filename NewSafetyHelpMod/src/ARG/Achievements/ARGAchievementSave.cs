@@ -25,11 +25,11 @@ namespace NewSafetyHelp.ARG.Achievements
         public static CustomAchievement ClockedIn;
         public static CustomAchievement DrSafety;
 
+        public static CustomAchievement EmployeeOfTheMonth;
+
         public static CustomAchievement FMinus;
         public static CustomAchievement GoAway;
         public static CustomAchievement GoodRiddance;
-
-        public static CustomAchievement EmployeeOfTheMonth;
 
         public static CustomAchievement TWFuIG9uIHRoZSBTY3JlZW4;
         public static CustomAchievement ArcanaMachinae; // -
@@ -93,20 +93,20 @@ namespace NewSafetyHelp.ARG.Achievements
             DrSafety = new CustomAchievement("Dr. Safety", "Complete 30 calls in Call Training.",
                 ARGLoadedFiles.ARGAchievementIconDrSafety, ARGAchievementCategory);
 
-            // In game events
-            FMinus = new CustomAchievement("F-", "Upset Detective Horus.",
-                ARGLoadedFiles.ARGAchievementIconFMinus, ARGAchievementCategory);
-
-            GoAway = new CustomAchievement("Go Away", "Hang up on Supervisor Dave.",
-                ARGLoadedFiles.ARGAchievementIconGoAway, ARGAchievementCategory);
-
-            GoodRiddance = new CustomAchievement("Good Riddance", "Get David Baldina killed.",
-                ARGLoadedFiles.ARGAchievementIconGoodRiddance, ARGAchievementCategory);
-
             // Completionist
             EmployeeOfTheMonth = new CustomAchievement("Employee Of The Month",
                 "Unlock every standard achievement.",
                 ARGLoadedFiles.ARGAchievementIconEmployeeOfTheMonth, ARGAchievementCategory);
+
+            // In game events
+            FMinus = new CustomAchievement("F-", "Upset Detective Horus.",
+                ARGLoadedFiles.ARGAchievementIconFMinus, ARGAchievementCategory, true);
+
+            GoAway = new CustomAchievement("Go Away", "Hang up on Supervisor Dave.",
+                ARGLoadedFiles.ARGAchievementIconGoAway, ARGAchievementCategory, true);
+
+            GoodRiddance = new CustomAchievement("Good Riddance", "Get David Baldina killed.",
+                ARGLoadedFiles.ARGAchievementIconGoodRiddance, ARGAchievementCategory, true);
 
             // ARG
             TWFuIG9uIHRoZSBTY3JlZW4 = new CustomAchievement("TWFuIG9uIHRoZSBTY3JlZW4",
@@ -153,13 +153,13 @@ namespace NewSafetyHelp.ARG.Achievements
             ClockedIn.DeleteAchievement();
             DrSafety.DeleteAchievement();
 
+            // Base Game Achievements
+            EmployeeOfTheMonth.DeleteAchievement();
+
             // In game Events
             FMinus.DeleteAchievement();
             GoAway.DeleteAchievement();
             GoodRiddance.DeleteAchievement();
-
-            // Base Game Achievements
-            EmployeeOfTheMonth.DeleteAchievement();
 
             // ARG
             TWFuIG9uIHRoZSBTY3JlZW4.DeleteAchievement();
