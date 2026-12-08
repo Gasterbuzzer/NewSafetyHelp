@@ -94,7 +94,10 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             scrollViewRectTransform.offsetMin = new Vector2(-190.515f, -133.125f);
 
             // Prevent window from scrolling horizontally.
-            scrollView.GetComponent<ScrollRect>().horizontal = false;
+            ScrollRect scrollViewScrollRect = scrollView.GetComponent<ScrollRect>();
+
+            scrollViewScrollRect.horizontal = false;
+            scrollViewScrollRect.scrollSensitivity = 30;
 
             // Add achievement parts
 

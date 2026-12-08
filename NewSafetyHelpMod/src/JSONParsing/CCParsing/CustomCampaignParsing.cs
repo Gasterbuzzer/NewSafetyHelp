@@ -399,6 +399,13 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             Sprite customDesktopLogo = null;
             float customDesktopLogoTransparency = 0.2627f;
 
+            // Text File
+
+            VariableChanged<bool> doNotSpeedUpTextFileScrolling = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
             // Themes
 
             bool disablePickingThemeOption = false; // If true, it will hide the option to set the theme.
@@ -590,6 +597,10 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ImageParsingHelper.TryAssignSprite(jObjectParsed, "custom_campaign_desktop_game_finished_background",
                 ref backgroundFinishedGameSprite, jsonFolderPath, usermodFolderPath, customCampaignName);
 
+            // Text File
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "disable_text_file_scroll_speed_increase",
+                ref doNotSpeedUpTextFileScrolling);
+
             ParsingHelper.TryAssign(jObjectParsed, "disable_desktop_logo", ref disableDesktopLogo);
             ParsingHelper.TryAssign(jObjectParsed, "disable_green_color_on_desktop", ref disableGreenColorBackground);
             ParsingHelper.TryAssign(jObjectParsed, "custom_desktop_logo_transparency",
@@ -696,6 +707,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
                 BackgroundSprites = backgroundSprites,
                 GameFinishedBackground = backgroundFinishedGameSprite,
+
+                DoNotSpeedUpTextFileScrolling = doNotSpeedUpTextFileScrolling,
 
                 DisableDesktopLogo = disableDesktopLogo,
                 CustomDesktopLogo = customDesktopLogo,

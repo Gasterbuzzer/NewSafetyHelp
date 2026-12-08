@@ -250,6 +250,11 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
 
         public List<CustomTextFile> CustomTextProgramFiles = new List<CustomTextFile>();
 
+        public VariableChanged<bool> DoNotSpeedUpTextFileScrolling = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
         /*
          * Themes
          */

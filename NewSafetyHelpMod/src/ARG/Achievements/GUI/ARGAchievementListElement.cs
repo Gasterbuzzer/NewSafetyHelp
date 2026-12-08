@@ -128,13 +128,17 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             // Title
             if (titleTextMeshPro != null)
             {
-                if (!customAchievementToCheck.AchievementHidden || customAchievementToCheck.AchievementPreference.Value)
+                if (customAchievementToCheck.AchievementHidden && !customAchievementToCheck.AchievementPreference.Value)
                 {
-                    titleTextMeshPro.text = customAchievementToCheck.AchievementName;
+                    titleTextMeshPro.text = "???";
+                }
+                else if (!customAchievementToCheck.AchievementPreference.Value)
+                {
+                    titleTextMeshPro.text = "???";
                 }
                 else
                 {
-                    titleTextMeshPro.text = "???";
+                    titleTextMeshPro.text = customAchievementToCheck.AchievementName;
                 }
             }
 

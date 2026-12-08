@@ -682,6 +682,17 @@ namespace NewSafetyHelp.CustomDesktop
                     }
 
                     /*
+                     * Speed up text file scrolling
+                     */
+                    if (!customCampaign.DoNotSpeedUpTextFileScrolling.Data)
+                    {
+                        ScrollRect textFileScrollRect = CustomDesktopHelper.GetMainMenuCanvas()
+                            .transform.Find("TextPopup").Find("Scroll View").GetComponent<ScrollRect>();
+
+                        textFileScrollRect.scrollSensitivity = 20f;
+                    }
+
+                    /*
                      * Link App Section
                      */
 
