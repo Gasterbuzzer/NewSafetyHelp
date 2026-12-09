@@ -916,13 +916,6 @@ namespace NewSafetyHelp.Callers
                                             return false;
                                         }
                                     }
-
-                                    // Achievement
-                                    if (ARGHelper.IsInARG)
-                                    {
-                                        ARGAchievementHelper.UnlockCallerAchievement(currentCaller.CallerName,
-                                            currentCaller.OrderInCampaign);
-                                    }
                                 }
                             }
                         }
