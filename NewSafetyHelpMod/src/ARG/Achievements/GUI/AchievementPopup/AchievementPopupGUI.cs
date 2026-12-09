@@ -77,7 +77,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup
 
             // Add sound effect
             achievementPopupAudioSource = achievementPopup.AddComponent<AudioSource>();
-            achievementPopupAudioSource.volume = 0.1f;
+            achievementPopupAudioSource.volume = 0.08f;
             achievementPopupAudioSource.playOnAwake = false;
 
             if (EmbedLoader.AchievementSound != null)
