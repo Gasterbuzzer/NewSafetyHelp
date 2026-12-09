@@ -1,4 +1,7 @@
 ﻿using JetBrains.Annotations;
+using NewSafetyHelp.CustomCampaignSystem;
+using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
+using NewSafetyHelp.CustomCampaignSystem.Phobia;
 using NewSafetyHelp.ImportFiles;
 using NewSafetyHelp.LoggingSystem;
 using TMPro;
@@ -99,10 +102,29 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             scrollViewScrollRect.horizontal = false;
             scrollViewScrollRect.scrollSensitivity = 30;
 
+            // Viewport
+
+            GameObject viewPort = scrollView.transform.GetChild(0).gameObject;
+
+            viewPort.GetComponent<Image>().color = new Color(0.5f, 0.5f, 0.5f, 0.2f);
+
+            CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
+
+            if (customCampaign.GameFinishedBackground == null)
+            {
+                // Replace background Image
+                viewPort.GetComponent<Image>().sprite =
+                    mainMenuCanvas.transform.GetChild(0).GetComponent<Image>().sprite;
+            }
+            else
+            {
+                viewPort.GetComponent<Image>().sprite = customCampaign.GameFinishedBackground;
+            }
+
             // Add achievement parts
 
             // Remove text in content
-            contentBox = scrollView.transform.GetChild(0).GetChild(0).gameObject;
+            contentBox = viewPort.transform.GetChild(0).gameObject;
 
             Object.Destroy(contentBox.transform.GetChild(0).gameObject);
 
