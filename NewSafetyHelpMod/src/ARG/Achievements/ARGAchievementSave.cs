@@ -112,7 +112,7 @@ namespace NewSafetyHelp.ARG.Achievements
 
             // Floof. I blame you for this.
             WaitIKnowThisOne = new CustomAchievement("\"WAIT, I KNOW THIS ONE!\"",
-                "Submit an entry in 5 seconds of answering the call.",
+                "Answer a call within 5 seconds of receiving it.",
                 ARGLoadedFiles.ARGAchievementIconWaitIKnowThisOne, ARGAchievementCategory, true);
 
             // ARG
