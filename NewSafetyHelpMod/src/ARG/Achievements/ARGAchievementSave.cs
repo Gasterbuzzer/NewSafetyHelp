@@ -31,6 +31,8 @@ namespace NewSafetyHelp.ARG.Achievements
         public static CustomAchievement GoAway;
         public static CustomAchievement GoodRiddance;
 
+        public static CustomAchievement WaitIKnowThisOne; // -
+
         public static CustomAchievement TWFuIG9uIHRoZSBTY3JlZW4;
         public static CustomAchievement ArcanaMachinae; // -
 
@@ -108,6 +110,11 @@ namespace NewSafetyHelp.ARG.Achievements
             GoodRiddance = new CustomAchievement("Good Riddance", "Get David Baldina killed.",
                 ARGLoadedFiles.ARGAchievementIconGoodRiddance, ARGAchievementCategory, true);
 
+            // Floof. I blame you for this.
+            WaitIKnowThisOne = new CustomAchievement("\"WAIT, I KNOW THIS ONE!\"",
+                "Submit an entry in 5 seconds of answering the call.",
+                ARGLoadedFiles.ARGAchievementIconWaitIKnowThisOne, ARGAchievementCategory, true);
+
             // ARG
             TWFuIG9uIHRoZSBTY3JlZW4 = new CustomAchievement("TWFuIG9uIHRoZSBTY3JlZW4",
                 "SGVhciB0aGUgY2FsbCBvZiBhIGdvZA==",
@@ -160,6 +167,9 @@ namespace NewSafetyHelp.ARG.Achievements
             FMinus.DeleteAchievement();
             GoAway.DeleteAchievement();
             GoodRiddance.DeleteAchievement();
+
+            // Floof
+            WaitIKnowThisOne.DeleteAchievement();
 
             // ARG
             TWFuIG9uIHRoZSBTY3JlZW4.DeleteAchievement();

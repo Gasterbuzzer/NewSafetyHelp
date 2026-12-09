@@ -206,14 +206,16 @@ namespace NewSafetyHelp.ARG.Achievements
                 && ARGAchievementSave.ClockedIn.AchievementPreference.Value
                 && ARGAchievementSave.DrSafety.AchievementPreference.Value
                 //
-                && ARGAchievementSave.FMinus.AchievementPreference.Value
-                && ARGAchievementSave.GoAway.AchievementPreference.Value
-                && ARGAchievementSave.GoodRiddance.AchievementPreference.Value
-                //
                 && ARGAchievementSave.EmployeeOfTheMonth.AchievementPreference.Value
+                //
+                && ARGAchievementSave.WaitIKnowThisOne.AchievementPreference.Value
                 //
                 && ARGAchievementSave.TWFuIG9uIHRoZSBTY3JlZW4.AchievementPreference.Value
                 && ARGAchievementSave.ArcanaMachinae.AchievementPreference.Value
+                //
+                && ARGAchievementSave.FMinus.AchievementPreference.Value
+                && ARGAchievementSave.GoAway.AchievementPreference.Value
+                && ARGAchievementSave.GoodRiddance.AchievementPreference.Value
                )
             {
                 UnlockAchievement(ARGAchievementSave.EmployeeOfTheCentury);

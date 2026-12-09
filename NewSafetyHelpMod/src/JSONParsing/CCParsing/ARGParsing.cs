@@ -36,12 +36,14 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             GetARGFile(usermodFolder, "clockedin.png", ref ARGLoadedFiles.ARGAchievementIconClockedIn);
             GetARGFile(usermodFolder, "drsafety.png", ref ARGLoadedFiles.ARGAchievementIconDrSafety);
 
+            GetARGFile(usermodFolder, "employeeofthemonth.png",
+                ref ARGLoadedFiles.ARGAchievementIconEmployeeOfTheMonth);
+
             GetARGFile(usermodFolder, "F-.png", ref ARGLoadedFiles.ARGAchievementIconFMinus);
             GetARGFile(usermodFolder, "goaway.png", ref ARGLoadedFiles.ARGAchievementIconGoAway);
             GetARGFile(usermodFolder, "goodriddance.png", ref ARGLoadedFiles.ARGAchievementIconGoodRiddance);
 
-            GetARGFile(usermodFolder, "employeeofthemonth.png",
-                ref ARGLoadedFiles.ARGAchievementIconEmployeeOfTheMonth);
+            GetARGFile(usermodFolder, "iknowthisone.png", ref ARGLoadedFiles.ARGAchievementIconWaitIKnowThisOne);
 
             GetARGFile(usermodFolder, "jojosbizarreadventurepillarmanawaken.png",
                 ref ARGLoadedFiles.ARGAchievementIconTWFuIG9uIHRoZSBTY3JlZW4);

@@ -343,6 +343,8 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             CreateAchievementInAchievementList(ARGAchievementSave.GoAway);
             CreateAchievementInAchievementList(ARGAchievementSave.GoodRiddance);
 
+            CreateAchievementInAchievementList(ARGAchievementSave.WaitIKnowThisOne);
+
             CreateAchievementInAchievementList(ARGAchievementSave.TWFuIG9uIHRoZSBTY3JlZW4);
             CreateAchievementInAchievementList(ARGAchievementSave.ArcanaMachinae);
 

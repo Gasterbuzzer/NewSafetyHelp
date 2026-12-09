@@ -24,11 +24,13 @@ namespace NewSafetyHelp.ARG
         public static Sprite ARGAchievementIconClockedIn;
         public static Sprite ARGAchievementIconDrSafety;
 
+        public static Sprite ARGAchievementIconEmployeeOfTheMonth;
+
         public static Sprite ARGAchievementIconFMinus;
         public static Sprite ARGAchievementIconGoAway;
         public static Sprite ARGAchievementIconGoodRiddance;
 
-        public static Sprite ARGAchievementIconEmployeeOfTheMonth;
+        public static Sprite ARGAchievementIconWaitIKnowThisOne;
 
         public static Sprite ARGAchievementIconTWFuIG9uIHRoZSBTY3JlZW4;
         public static Sprite ARGAchievementIconArcanaMachinae;
