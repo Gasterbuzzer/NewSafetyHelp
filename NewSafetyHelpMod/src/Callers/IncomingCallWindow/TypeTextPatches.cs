@@ -117,22 +117,5 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                 }
             }
         }
-
-        [HarmonyLib.HarmonyPatch(typeof(CallWindowBehavior), "SkipDialog")]
-        public static class SkipDialogPatch
-        {
-            /// <summary>
-            /// Patches the skip dialog function to unlock the ARG achievement if fitting.
-            /// </summary>
-            // ReSharper disable once UnusedMember.Local
-            private static void Postfix()
-            {
-                if (CustomCampaignGlobal.InCustomCampaign
-                    && ARG.ARGHelper.IsInARG)
-                {
-                    ARGAchievementHelper.UnlockGoAwayAchievement();
-                }
-            }
-        }
     }
 }

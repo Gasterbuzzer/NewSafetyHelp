@@ -1,7 +1,6 @@
 ﻿using JetBrains.Annotations;
 using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
-using NewSafetyHelp.CustomCampaignSystem.Phobia;
 using NewSafetyHelp.ImportFiles;
 using NewSafetyHelp.LoggingSystem;
 using TMPro;

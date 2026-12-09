@@ -1,5 +1,6 @@
 ﻿using System;
 using MelonLoader;
+using NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches;
 using NewSafetyHelp.Audio.Music.Intermission;
 using NewSafetyHelp.Callers.CallerHelpers;
 using NewSafetyHelp.CustomCampaignSystem;
@@ -25,16 +26,18 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
             // ReSharper disable once UnusedMember.Local
             private static bool Prefix(CallWindowBehavior __instance)
             {
+                GoAwayPatches.CheckDaveAchievement();
+
                 if (GlobalVariables.callerControllerScript.currentCallerID ==
                     GlobalVariables.callerControllerScript.callers.Length - 1)
                 {
                     if (CustomCampaignGlobal.InCustomCampaign) // If we are not in the main campaign.
                     {
-                        LoggingHelper.InfoLog("Playing custom ending cutscene.", consoleColor:ConsoleColor.Green);
+                        LoggingHelper.InfoLog("Playing custom ending cutscene.", consoleColor: ConsoleColor.Green);
 
                         GlobalVariables.callerControllerScript
                             .callers[GlobalVariables.callerControllerScript.currentCallerID].answeredCorrectly = true;
-                        
+
                         CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
 
                         if (customCampaign != null)
@@ -46,13 +49,15 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                             {
                                 dayScore = 100.0f;
                             }
-                            
-                            customCampaign.SavedDayScores[GlobalVariables.currentDay] = dayScore;
-                                
-                            LoggingHelper.DebugLog($"(Custom Ending) Saving day score of day '{GlobalVariables.currentDay}'. " +
-                                                   $"With the score of '{customCampaign.SavedDayScores[GlobalVariables.currentDay]}'.");
 
-                            GameObject closeButton = __instance.gameObject.transform.Find("CurrentCall").Find("CloseButton").gameObject;
+                            customCampaign.SavedDayScores[GlobalVariables.currentDay] = dayScore;
+
+                            LoggingHelper.DebugLog(
+                                $"(Custom Ending) Saving day score of day '{GlobalVariables.currentDay}'. " +
+                                $"With the score of '{customCampaign.SavedDayScores[GlobalVariables.currentDay]}'.");
+
+                            GameObject closeButton = __instance.gameObject.transform.Find("CurrentCall")
+                                .Find("CloseButton").gameObject;
 
                             if (closeButton != null)
                             {
@@ -60,12 +65,12 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                                 {
                                     closeButtonComponent.interactable = false;
                                 }
-                                
+
                                 if (closeButton.TryGetComponent(out SwapCursorHoverDisplayer swapCursorHoverDisplayer))
                                 {
                                     swapCursorHoverDisplayer.enabled = false;
                                 }
-                                
+
                                 GameObject buttonText = closeButton.transform.Find("Text (TMP)").gameObject;
 
                                 if (buttonText != null)
@@ -75,8 +80,8 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                                         textMeshProUGUIComponent.text = "...";
                                     }
                                 }
-                                
-                                (bool foundModifier, VariableChanged<bool> value) finalCutsceneBlockInput = 
+
+                                (bool foundModifier, VariableChanged<bool> value) finalCutsceneBlockInput =
                                     CustomCampaignGlobal.GetActiveModifierValue(
                                         c => c.FinalCutscenePreventClicks,
                                         vCb => vCb.HasChanged);
@@ -126,15 +131,16 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                     if (CustomCampaignGlobal.InCustomCampaign && !GlobalVariables.arcadeMode)
                     {
                         // If the next caller is the last, and we skip it (Consequence caller that we got right).
-                        int checkResult = CallerSkipping.CheckIfAnyValidCallerLeft(GlobalVariables.callerControllerScript);
-                        
+                        int checkResult =
+                            CallerSkipping.CheckIfAnyValidCallerLeft(GlobalVariables.callerControllerScript);
+
                         if (checkResult > 0)
                         {
                             LoggingHelper.DebugLog("Calling end day routine from close button.");
-                            
+
                             // In case the intermission music is playing, we stop it.
                             MelonCoroutines.Start(IntermissionMusicHelper.StopIntermissionMusic());
-                            
+
                             TimerCallerHelper.StopTimedCallerTimer();
 
                             for (int i = 1; i < checkResult + 1; i++)
@@ -143,14 +149,16 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
 
                                 if (targetIndex < GlobalVariables.callerControllerScript.callers.Length)
                                 {
-                                    GlobalVariables.callerControllerScript.callers[targetIndex].answeredCorrectly = true;
+                                    GlobalVariables.callerControllerScript.callers[targetIndex].answeredCorrectly =
+                                        true;
                                 }
                             }
-                            
+
                             // Increase caller ID, since we are skipping callers.
                             GlobalVariables.callerControllerScript.currentCallerID += checkResult;
-                            
-                            GlobalVariables.mainCanvasScript.StartCoroutine(GlobalVariables.mainCanvasScript.EndDayRoutine());
+
+                            GlobalVariables.mainCanvasScript.StartCoroutine(GlobalVariables.mainCanvasScript
+                                .EndDayRoutine());
                             GlobalVariables.mainCanvasScript.NoCallerWindow();
                             return false; // Skip original function.
                         }
