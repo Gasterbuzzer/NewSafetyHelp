@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches
 {
-    public static class IngameAchievementPatches
+    public static class InGameAchievementPatches
     {
         /// <summary>
         /// When the last time it was that the hold time was pressed.

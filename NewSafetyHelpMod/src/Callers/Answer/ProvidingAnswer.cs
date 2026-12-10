@@ -604,7 +604,7 @@ namespace NewSafetyHelp.Callers.Answer
                     TimerCallerHelper.HideCallerTimerUI();
 
                     // Checks for the ARG if any achievements need to be unlocked.
-                    IngameAchievementPatches.CheckARGAchievementsSubmit();
+                    InGameAchievementPatches.CheckARGAchievementsSubmit();
                 }
 
                 SubmitWindowBehavior submitWindowBehavior = __instance;
