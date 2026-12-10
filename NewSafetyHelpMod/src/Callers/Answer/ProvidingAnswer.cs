@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Reflection;
 using MelonLoader;
+using NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches;
 using NewSafetyHelp.Audio.Music.Intermission;
 using NewSafetyHelp.Callers.CallerHelpers;
 using NewSafetyHelp.Callers.CallerModel;
@@ -601,6 +602,9 @@ namespace NewSafetyHelp.Callers.Answer
                 {
                     TimerCallerHelper.StopTimedCallerTimer();
                     TimerCallerHelper.HideCallerTimerUI();
+
+                    // Checks for the ARG if any achievements need to be unlocked.
+                    IngameAchievementPatches.CheckARGAchievementsSubmit();
                 }
 
                 SubmitWindowBehavior submitWindowBehavior = __instance;

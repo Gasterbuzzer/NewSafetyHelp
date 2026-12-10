@@ -3,6 +3,7 @@ using NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup;
 using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
 using NewSafetyHelp.LoggingSystem;
+using UnityEngine;
 
 namespace NewSafetyHelp.ARG.Achievements
 {
@@ -257,6 +258,18 @@ namespace NewSafetyHelp.ARG.Achievements
             if (currentCallerProfile.callerName.Contains("Supervisor Dave"))
             {
                 UnlockAchievement(ARGAchievementSave.GoAway);
+            }
+        }
+
+        /// <summary>
+        /// Unlocks the 'Wait I know this One' achievement.
+        /// </summary>
+        /// <param name="holdTime">What the last hold time was.</param>
+        public static void UnlockIKnowThisOneAchievement(float holdTime)
+        {
+            if (Time.time - holdTime <= 5f)
+            {
+                UnlockAchievement(ARGAchievementSave.WaitIKnowThisOne);
             }
         }
     }

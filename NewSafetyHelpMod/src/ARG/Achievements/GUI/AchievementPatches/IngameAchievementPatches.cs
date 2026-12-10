@@ -4,17 +4,27 @@ using UnityEngine;
 
 namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches
 {
-    public static class CallHangUpAchievementPatches
+    public static class IngameAchievementPatches
     {
+        /// <summary>
+        /// When the last time it was that the hold time was pressed.
+        /// </summary>
+        private static float holdTime = Time.time;
+
         private static readonly FieldInfo CallerAudioSource =
             typeof(CallerController).GetField("callerAudioSource",
                 BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public);
 
-        public static void CheckARGAchievements()
+        /// <summary>
+        /// Checks if any caller achievements should be unlocked.
+        /// </summary>
+        public static void CheckARGAchievementsOnHold()
         {
             if (CustomCampaignGlobal.InCustomCampaign
                 && ARGHelper.IsInARG)
             {
+                holdTime = Time.time;
+
                 if (!ARGAchievementSave.GoAway.AchievementPreference.Value)
                 {
                     AudioSource callerAudioSource =
@@ -27,6 +37,18 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches
                 }
 
                 ARGAchievementHelper.UnlockCallerAchievement(GlobalVariables.callerControllerScript.currentCallerID);
+            }
+        }
+
+        /// <summary>
+        /// Checks if there are any achievements to be unlocked on submit.
+        /// </summary>
+        public static void CheckARGAchievementsSubmit()
+        {
+            if (CustomCampaignGlobal.InCustomCampaign
+                && ARGHelper.IsInARG)
+            {
+                ARGAchievementHelper.UnlockIKnowThisOneAchievement(holdTime);
             }
         }
     }

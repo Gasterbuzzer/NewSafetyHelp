@@ -26,7 +26,7 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
             // ReSharper disable once UnusedMember.Local
             private static bool Prefix(CallWindowBehavior __instance)
             {
-                CallHangUpAchievementPatches.CheckARGAchievements();
+                IngameAchievementPatches.CheckARGAchievementsOnHold();
 
                 if (GlobalVariables.callerControllerScript.currentCallerID ==
                     GlobalVariables.callerControllerScript.callers.Length - 1)
