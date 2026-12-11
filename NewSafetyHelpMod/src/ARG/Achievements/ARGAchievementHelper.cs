@@ -270,6 +270,7 @@ namespace NewSafetyHelp.ARG.Achievements
             if (!ARGAchievementSave.WaitIKnowThisOne.AchievementPreference.Value
                 && Time.time - holdTime <= 5f)
             {
+                LoggingHelper.TestLog($"TIME: {Time.time} and hold time: {holdTime} and time difference: {Time.time - holdTime}");
                 UnlockAchievement(ARGAchievementSave.WaitIKnowThisOne);
             }
         }

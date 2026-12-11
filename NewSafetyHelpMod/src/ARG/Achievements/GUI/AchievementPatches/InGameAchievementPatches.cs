@@ -18,7 +18,19 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches
         /// <summary>
         /// Checks if any caller achievements should be unlocked.
         /// </summary>
-        public static void CheckARGAchievementsOnHold()
+        public static void CheckARGAchievementsOnHoldDynamicCaller()
+        {
+            if (CustomCampaignGlobal.InCustomCampaign
+                && ARGHelper.IsInARG)
+            {
+                holdTime = Time.time;
+            }
+        }
+
+        /// <summary>
+        /// Checks if any caller achievements should be unlocked.
+        /// </summary>
+        public static void CheckARGAchievementsOnHoldWithEntry()
         {
             if (CustomCampaignGlobal.InCustomCampaign
                 && ARGHelper.IsInARG)

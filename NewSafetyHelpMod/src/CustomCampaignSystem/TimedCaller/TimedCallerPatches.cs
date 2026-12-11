@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Reflection;
+using NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches;
 using NewSafetyHelp.Callers.CallerModel;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
 using UnityEngine;
@@ -65,6 +66,9 @@ namespace NewSafetyHelp.CustomCampaignSystem.TimedCaller
 
                 // Stop any call coroutines (that are attempting to play the audio in a bit)
                 PlayCallAudioPatch.StopCallAudioRoutine();
+
+                // ARG Stuff
+                InGameAchievementPatches.CheckARGAchievementsOnHoldDynamicCaller();
 
                 if (playHoldSound)
                 {
