@@ -100,9 +100,6 @@ namespace NewSafetyHelp.ARG.Achievements
         /// </summary>
         public static void UnlockDayAchievement()
         {
-            ARGAchievementSave.WaitIKnowThisOne.AchievementPreference.Value = false;
-            UnlockAchievement(ARGAchievementSave.WaitIKnowThisOne);
-
             if (GlobalVariables.currentDay >= 2)
             {
                 UnlockAchievement(ARGAchievementSave.TheStart);
