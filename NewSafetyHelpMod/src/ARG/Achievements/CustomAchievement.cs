@@ -16,7 +16,7 @@ namespace NewSafetyHelp.ARG.Achievements
 
         public MelonPreferences_Entry<bool> AchievementPreference;
 
-        public bool SmallerTitle = false;
+        public readonly bool SmallerTitle;
 
         /// <summary>
         /// Constructor for custom achievement.
@@ -25,13 +25,15 @@ namespace NewSafetyHelp.ARG.Achievements
         /// <param name="achievementDescription">Description of the achievement.</param>
         /// <param name="achievementIcon">Icon of the achievement.</param>
         /// <param name="achievementHidden">If the achievement is a hidden achievement.</param>
+        /// <param name="smallerTitle">If the title should be smaller.</param>
         public CustomAchievement(string achievementName, string achievementDescription, Sprite achievementIcon,
-            bool achievementHidden)
+            bool achievementHidden, bool smallerTitle)
         {
             AchievementName = achievementName;
             AchievementDescription = achievementDescription;
             AchievementHidden = achievementHidden;
             AchievementIcon = achievementIcon;
+            SmallerTitle = smallerTitle;
         }
 
         /// <summary>
@@ -62,7 +64,8 @@ namespace NewSafetyHelp.ARG.Achievements
         private void InitializeAchievementPreference(MelonPreferences_Category ARGAchievementCategory)
         {
             string nameToCheck = AchievementName.Trim().Replace(" ", "").Replace(".", "").Replace(",", "")
-                .Replace("=", "").Replace("[", "").Replace("]", "").Replace("#", "").ToLowerInvariant();
+                .Replace("=", "").Replace("[", "").Replace("]", "").Replace("#", "").Replace("!", "").Replace("\"", "")
+                .ToLowerInvariant();
 
             if (ARGAchievementCategory == null)
             {

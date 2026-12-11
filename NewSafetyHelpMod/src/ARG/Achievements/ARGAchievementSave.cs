@@ -31,7 +31,7 @@ namespace NewSafetyHelp.ARG.Achievements
         public static CustomAchievement GoAway;
         public static CustomAchievement GoodRiddance;
 
-        public static CustomAchievement WaitIKnowThisOne; // -
+        public static CustomAchievement WaitIKnowThisOne;
 
         public static CustomAchievement TWFuIG9uIHRoZSBTY3JlZW4;
         public static CustomAchievement ArcanaMachinae; // -
