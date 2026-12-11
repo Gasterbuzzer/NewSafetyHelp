@@ -16,6 +16,8 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
 
         private static readonly Color GreyColor = new Color(90f / 255f, 90f / 255f, 90f / 255f);
 
+        private static readonly Color BrighterText = new Color(163f / 255f, 163f / 255f, 163f / 255f);
+
         /// <summary>
         /// Initializes the ARG Achievements variables.
         /// </summary>
@@ -101,13 +103,23 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             // Description
             if (descriptionTextMeshPro != null)
             {
-                if (!customAchievementToCheck.AchievementHidden || customAchievementToCheck.AchievementPreference.Value)
+                if (!customAchievementToCheck.AchievementHidden
+                    || customAchievementToCheck.AchievementPreference.Value)
                 {
                     descriptionTextMeshPro.text = customAchievementToCheck.AchievementDescription;
                 }
                 else
                 {
                     descriptionTextMeshPro.text = "???";
+                }
+
+                if (!customAchievementToCheck.AchievementPreference.Value)
+                {
+                    descriptionTextMeshPro.color = BrighterText;
+                }
+                else
+                {
+                    descriptionTextMeshPro.color = Color.black;
                 }
 
                 if (customAchievementToCheck.AchievementIcon != null)
