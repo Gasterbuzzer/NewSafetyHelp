@@ -16,6 +16,8 @@ namespace NewSafetyHelp.ARG.Achievements
 
         public MelonPreferences_Entry<bool> AchievementPreference;
 
+        public bool SmallerTitle = false;
+
         /// <summary>
         /// Constructor for custom achievement.
         /// </summary>
@@ -40,12 +42,14 @@ namespace NewSafetyHelp.ARG.Achievements
         /// <param name="achievementIcon">Icon of the achievement.</param>
         /// <param name="ARGAchievementCategory">Category to add the achievement to.</param>
         /// <param name="achievementHidden">If the achievement is a hidden achievement.</param>
+        /// <param name="smallerTitle">If the title should be smaller.</param>
         public CustomAchievement(string achievementName, string achievementDescription, Sprite achievementIcon,
-            MelonPreferences_Category ARGAchievementCategory, bool achievementHidden = false)
+            MelonPreferences_Category ARGAchievementCategory, bool achievementHidden = false, bool smallerTitle = false)
         {
             AchievementName = achievementName;
             AchievementDescription = achievementDescription;
             AchievementHidden = achievementHidden;
+            SmallerTitle = smallerTitle;
             AchievementIcon = achievementIcon;
 
             InitializeAchievementPreference(ARGAchievementCategory);

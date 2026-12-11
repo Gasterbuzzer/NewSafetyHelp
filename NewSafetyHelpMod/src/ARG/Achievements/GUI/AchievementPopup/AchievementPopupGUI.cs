@@ -26,6 +26,8 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup
         private static Image achievementIconImage;
 
         // Title
+        private static readonly float DefaultTileFontSize = 15f;
+
         private static RectTransform achievementTitleRectTransform;
         private static TextMeshProUGUI achievementTitleText;
 
@@ -91,7 +93,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup
             achievementTitleText.text = "Achievement Title";
             achievementTitleText.fontStyle = FontStyles.Bold;
             achievementTitleText.color = new Color(0, 0, 0);
-            achievementTitleText.fontSize = 15;
+            achievementTitleText.fontSize = DefaultTileFontSize;
             achievementTitleText.alignment = TextAlignmentOptions.Center;
 
             achievementTitleRectTransform = achievementTitle.GetComponent<RectTransform>();
@@ -182,7 +184,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup
             achievementTitleText.text = "Achievement Title";
             achievementTitleText.fontStyle = FontStyles.Bold;
             achievementTitleText.color = new Color(0, 0, 0);
-            achievementTitleText.fontSize = 15;
+            achievementTitleText.fontSize = DefaultTileFontSize;
             achievementTitleText.alignment = TextAlignmentOptions.Center;
 
             achievementTitleRectTransform = achievementTitle.GetComponent<RectTransform>();
@@ -243,6 +245,15 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup
                 // Setup popup
                 achievementTitleText.text = customAchievement.AchievementName;
                 achievementDescriptionText.text = customAchievement.AchievementDescription;
+
+                if (customAchievement.SmallerTitle)
+                {
+                    achievementTitleText.fontSize = 11;
+                }
+                else
+                {
+                    achievementTitleText.fontSize = DefaultTileFontSize;
+                }
 
                 if (customAchievement.AchievementIcon != null)
                 {

@@ -100,6 +100,9 @@ namespace NewSafetyHelp.ARG.Achievements
         /// </summary>
         public static void UnlockDayAchievement()
         {
+            ARGAchievementSave.WaitIKnowThisOne.AchievementPreference.Value = false;
+            UnlockAchievement(ARGAchievementSave.WaitIKnowThisOne);
+
             if (GlobalVariables.currentDay >= 2)
             {
                 UnlockAchievement(ARGAchievementSave.TheStart);
@@ -267,7 +270,8 @@ namespace NewSafetyHelp.ARG.Achievements
         /// <param name="holdTime">What the last hold time was.</param>
         public static void UnlockIKnowThisOneAchievement(float holdTime)
         {
-            if (Time.time - holdTime <= 5f)
+            if (!ARGAchievementSave.WaitIKnowThisOne.AchievementPreference.Value
+                && Time.time - holdTime <= 5f)
             {
                 UnlockAchievement(ARGAchievementSave.WaitIKnowThisOne);
             }
