@@ -176,7 +176,8 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                             TimerCallerHelper.StopTimedCallerTimer();
                         }
 
-                        if (!GlobalVariables.isXmasDLC
+                        if (!GlobalVariables.arcadeMode 
+                            && !GlobalVariables.isXmasDLC
                             && customCCaller.DownedNetworkCaller)
                         {
                             LoggingHelper.DebugLog("Custom caller is set to play warped phone call sound " +

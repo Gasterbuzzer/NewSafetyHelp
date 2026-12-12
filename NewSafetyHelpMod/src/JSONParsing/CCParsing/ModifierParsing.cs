@@ -300,6 +300,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = new List<RichAudioClip>()
             };
 
+            VariableChanged<bool> enableIntermissionMusicInArcadeMode = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
             // (Scorecard) Weekly Report Icon on Desktop
             VariableChanged<Sprite> scorecardIcon = new VariableChanged<Sprite>();
             VariableChanged<Sprite> applicationScorecardIcon = new VariableChanged<Sprite>();
@@ -991,6 +996,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 ref customArcadeMusicPaths, jsonFolderPath, usermodFolderPath,
                 "Simple Modifier Arcade Music List");
 
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_enable_intermission_music",
+                ref enableIntermissionMusicInArcadeMode);
+
             /*
              * Scorecard
              */
@@ -1335,6 +1343,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 CompressModifierArcadeMusic = compressModifierArcadeMusic,
                 CustomArcadeMusicPaths = customArcadeMusicPaths,
                 CustomArcadeMusic = customArcadeMusic,
+                EnableIntermissionMusicInArcadeMode = enableIntermissionMusicInArcadeMode,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,

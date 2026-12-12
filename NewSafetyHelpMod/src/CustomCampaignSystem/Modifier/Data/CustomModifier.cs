@@ -160,6 +160,11 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = new List<RichAudioClip>()
         };
 
+        public VariableChanged<bool> EnableIntermissionMusicInArcadeMode = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
         // Scorecard: Weekly Report Icon on Desktop
         public VariableChanged<Sprite> ScorecardIcon = new VariableChanged<Sprite>();
         public VariableChanged<Sprite> ApplicationScorecardIcon = new VariableChanged<Sprite>();

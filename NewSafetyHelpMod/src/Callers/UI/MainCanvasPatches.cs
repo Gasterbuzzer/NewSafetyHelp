@@ -1064,7 +1064,6 @@ namespace NewSafetyHelp.Callers.UI
                                 vCb => vCb.HasChanged);
 
                         if (customCampaign.ArcadeMusic.Count > 0
-                            && customCampaign.ArcadeMusicPlayThrough.HasChanged
                             && customCampaign.ArcadeMusicPlayThrough.Data)
                         {
                             mainCanvasBehavior.StartCoroutine(
@@ -1072,7 +1071,8 @@ namespace NewSafetyHelp.Callers.UI
                                     customCampaign.ArcadeMusic));
                         }
                         else if (customArcadeMusic.foundModifier
-                                 && customArcadeMusic.value.Data.Count > 0)
+                                 && customArcadeMusic.value.Data.Count > 0
+                                 && customCampaign.ArcadeMusicPlayThrough.Data)
                         {
                             mainCanvasBehavior.StartCoroutine(
                                 ArcadeMusicHelper.PlayPassthroughMusicArcade(customCampaign,

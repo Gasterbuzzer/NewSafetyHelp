@@ -9,6 +9,7 @@ using NewSafetyHelp.Callers.CallerModel;
 using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.Arcade;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
+using NewSafetyHelp.CustomCampaignSystem.Modifier.Data;
 using NewSafetyHelp.CustomCampaignSystem.TimedCaller;
 using NewSafetyHelp.EntryManager.EntryData;
 using NewSafetyHelp.JSONParsing;
@@ -504,53 +505,87 @@ namespace NewSafetyHelp.Callers.Answer
                     // (VERY IMPORTANT: AFTER THIS FUNCTION THE NEXT CALLER GETS CALLED. IF WE WISH TO PREVENT THAT
                     // WE NEED TO END THE DAY HERE OR SKIP THE FUNCTION)
                     // Checks if we need to end the day, in case the next caller gets skipped.
-                    if (CustomCampaignGlobal.InCustomCampaign
-                        && !GlobalVariables.arcadeMode)
+                    if (CustomCampaignGlobal.InCustomCampaign)
                     {
-                        int checkResult =
-                            CallerSkipping.CheckIfAnyValidCallerLeft(GlobalVariables.callerControllerScript);
-                        if (checkResult > 0)
+                        if (!GlobalVariables.arcadeMode)
                         {
-                            LoggingHelper.DebugLog("Calling end day routine from submit answer.");
-
-                            // In case the intermission music is playing, we stop it.
-                            MelonCoroutines.Start(IntermissionMusicHelper.StopIntermissionMusic());
-
-                            for (int i = 1; i < checkResult + 1; i++)
+                            int checkResult =
+                                CallerSkipping.CheckIfAnyValidCallerLeft(GlobalVariables.callerControllerScript);
+                            if (checkResult > 0)
                             {
-                                int targetIndex = __instance.currentCallerID + i;
+                                LoggingHelper.DebugLog("Calling end day routine from submit answer.");
 
-                                if (targetIndex < __instance.callers.Length)
+                                // In case the intermission music is playing, we stop it.
+                                MelonCoroutines.Start(IntermissionMusicHelper.StopIntermissionMusic());
+
+                                for (int i = 1; i < checkResult + 1; i++)
                                 {
-                                    __instance.callers[targetIndex].answeredCorrectly = true;
+                                    int targetIndex = __instance.currentCallerID + i;
+
+                                    if (targetIndex < __instance.callers.Length)
+                                    {
+                                        __instance.callers[targetIndex].answeredCorrectly = true;
+                                    }
                                 }
+
+                                // Increase caller ID, since we are skipping callers.
+                                GlobalVariables.callerControllerScript.currentCallerID += checkResult;
+
+                                // Start the end day routine and stop any caller. And we end the day.
+                                GlobalVariables.mainCanvasScript.StartCoroutine(GlobalVariables.mainCanvasScript
+                                    .EndDayRoutine());
+                                GlobalVariables.mainCanvasScript.NoCallerWindow();
+                                return false; // Skip original function.
                             }
 
-                            // Increase caller ID, since we are skipping callers.
-                            GlobalVariables.callerControllerScript.currentCallerID += checkResult;
+                            CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
 
-                            // Start the end day routine and stop any caller. And we end the day.
-                            GlobalVariables.mainCanvasScript.StartCoroutine(GlobalVariables.mainCanvasScript
-                                .EndDayRoutine());
-                            GlobalVariables.mainCanvasScript.NoCallerWindow();
-                            return false; // Skip original function.
-                        }
-
-                        CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
-
-                        if (customCampaign == null)
-                        {
-                            return true;
-                        }
-
-                        // A dynamic caller. We can play intermission music.
-                        // For non-dynamic callers, we play the music differently. (It gets called there)
-                        if (monsterID == null)
-                        {
-                            if (customCampaign.CustomIntermissionMusic.Count >= 0)
+                            if (customCampaign == null)
                             {
-                                LoggingHelper.DebugLog("Dynamic caller called, playing intermission music now.");
-                                IntermissionMusicHelper.PlayIntermissionMusic();
+                                return true;
+                            }
+
+                            // A dynamic caller. We can play intermission music.
+                            // For non-dynamic callers, we play the music differently. (It gets called there)
+                            if (monsterID == null)
+                            {
+                                if (customCampaign.CustomIntermissionMusic.Count >= 0)
+                                {
+                                    LoggingHelper.DebugLog("Dynamic caller called, playing intermission music now.");
+                                    IntermissionMusicHelper.PlayIntermissionMusic();
+                                }
+                            }
+                        }
+                        else if (GlobalVariables.arcadeMode)
+                        {
+                            CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
+
+                            if (customCampaign == null)
+                            {
+                                return true;
+                            }
+
+                            // A dynamic caller. We can play intermission music.
+                            // For non-dynamic callers, we play the music differently. (It gets called there)
+                            if (monsterID == null)
+                            {
+                                if (customCampaign.CustomIntermissionMusic.Count >= 0)
+                                {
+                                    (bool foundModifier, VariableChanged<bool> value)
+                                        enableIntermissionMusicInArcadeMode =
+                                            CustomCampaignGlobal.GetActiveModifierValue(c =>
+                                                    c.EnableIntermissionMusicInArcadeMode,
+                                                vSb => vSb.HasChanged);
+
+                                    if (enableIntermissionMusicInArcadeMode.foundModifier
+                                        && enableIntermissionMusicInArcadeMode.value.Data)
+                                    {
+                                        LoggingHelper.DebugLog(
+                                            "Dynamic caller called, playing intermission music now. " +
+                                            "(Arcade)");
+                                        IntermissionMusicHelper.PlayIntermissionMusic();
+                                    }
+                                }
                             }
                         }
                     }
@@ -647,9 +682,7 @@ namespace NewSafetyHelp.Callers.Answer
                 }
 
                 // Disabled in arcade mode. (For now)
-                if (CustomCampaignGlobal.InCustomCampaign
-                    && !permissionError
-                    && !GlobalVariables.arcadeMode)
+                if (CustomCampaignGlobal.InCustomCampaign)
                 {
                     CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
 
@@ -658,9 +691,34 @@ namespace NewSafetyHelp.Callers.Answer
                         yield break;
                     }
 
-                    if (customCampaign.CustomIntermissionMusic.Count >= 0)
+                    if (!permissionError)
                     {
-                        IntermissionMusicHelper.PlayIntermissionMusic();
+                        if (!GlobalVariables.arcadeMode)
+                        {
+                            if (customCampaign.CustomIntermissionMusic.Count >= 0)
+                            {
+                                LoggingHelper.DebugLog("Playing intermission music...");
+                                IntermissionMusicHelper.PlayIntermissionMusic();
+                            }
+                        }
+                        else if (GlobalVariables.arcadeMode)
+                        {
+                            if (customCampaign.CustomIntermissionMusic.Count >= 0)
+                            {
+                                (bool foundModifier, VariableChanged<bool> value)
+                                    enableIntermissionMusicInArcadeMode =
+                                        CustomCampaignGlobal.GetActiveModifierValue(c =>
+                                                c.EnableIntermissionMusicInArcadeMode,
+                                            vSb => vSb.HasChanged);
+
+                                if (enableIntermissionMusicInArcadeMode.foundModifier
+                                    && enableIntermissionMusicInArcadeMode.value.Data)
+                                {
+                                    LoggingHelper.DebugLog("Playing intermission music... (Arcade)");
+                                    IntermissionMusicHelper.PlayIntermissionMusic();
+                                }
+                            }
+                        }
                     }
                 }
             }
