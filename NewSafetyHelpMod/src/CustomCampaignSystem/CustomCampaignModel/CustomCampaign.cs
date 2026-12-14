@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using MelonLoader;
 using NewSafetyHelp.Audio.Music.Data;
@@ -179,9 +180,10 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
 
         public bool RemoveDefaultMusic = false; // If to remove the default music from the game.
 
-        public List<CustomMusic> CustomMusic = new List<CustomMusic>(); // List of custom music.
+        public readonly List<CustomMusic> CustomMusic = new List<CustomMusic>(); // List of custom music.
 
-        public List<CustomMusic> CustomIntermissionMusic = new List<CustomMusic>(); // List of intermission music.
+        public readonly List<CustomMusic>
+            CustomIntermissionMusic = new List<CustomMusic>(); // List of intermission music.
 
         /*
          * Wait Time between callers
@@ -270,10 +272,10 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
         public int ActiveTheme = 0; // 0 is default theme. (0-3 are reserved for the default themes)
 
         // List of themes for general.
-        public List<CustomTheme> CustomThemesGeneral = new List<CustomTheme>();
+        public readonly List<CustomTheme> CustomThemesGeneral = new List<CustomTheme>();
 
         // List of (conditional) themes that apply for certain days and apply to a certain theme only.
-        public List<CustomTheme> CustomThemesDays = new List<CustomTheme>();
+        public readonly List<CustomTheme> CustomThemesDays = new List<CustomTheme>();
 
         public VariableChanged<bool> RemoveDefaultThemes = new VariableChanged<bool>
         {
@@ -345,7 +347,9 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
         };
 
         // List of custom music to play in custom campaign.
-        public List<CustomMusic> ArcadeMusic = new List<CustomMusic>();
+        public readonly List<CustomMusic> ArcadeMusic = new List<CustomMusic>();
+
+        public readonly List<CustomMusic> ArcadeIntermissionMusic = new List<CustomMusic>();
 
         public VariableChanged<bool> ArcadeStartTimerOnHold = new VariableChanged<bool>
         {
@@ -356,7 +360,7 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
          * Phobias
          */
 
-        public List<CustomPhobia> CustomPhobias = new List<CustomPhobia>();
+        public readonly List<CustomPhobia> CustomPhobias = new List<CustomPhobia>();
 
         private MelonPreferences_Category customPhobiaCategory;
 
@@ -382,7 +386,8 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
 
                         foreach (CustomPhobia customPhobia in CustomPhobias)
                         {
-                            if (customPhobia.PhobiaName.ToLower() == phobiaString.ToLower())
+                            if (string.Equals(customPhobia.PhobiaName, phobiaString,
+                                    StringComparison.OrdinalIgnoreCase))
                             {
                                 alreadyExists = true;
                             }
@@ -398,7 +403,7 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
                             CustomPhobias.Add(customPhobia);
 
                             string phobiaEntryString = $"{CampaignName}_Phobia_" +
-                                                       $"{customPhobia.PhobiaName.Trim().Replace(" ", "").Replace(".", "").Replace(",", "").Replace("=", "").Replace("[", "").Replace("]", "").Replace("#", "").ToLower()}";
+                                                       $"{customPhobia.PhobiaName.Trim().Replace(" ", "").Replace(".", "").Replace(",", "").Replace("=", "").Replace("[", "").Replace("]", "").Replace("#", "").ToLowerInvariant()}";
 
                             if (customPhobiaCategory.GetEntry<bool>(phobiaEntryString) == null)
                             {
@@ -451,7 +456,7 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
         {
             CustomVideos = CustomVideos.OrderByDescending(customVideo => customVideo.UnlockDay)
                 .ThenByDescending(customVideo => customVideo.OrderPriority)
-                .ThenBy(customVideo => customVideo.DesktopName).ToList();
+                .ThenBy(customVideo => customVideo.DesktopName, StringComparer.Ordinal).ToList();
         }
 
         /// <summary>
@@ -462,7 +467,7 @@ namespace NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel
             CustomTextProgramFiles = CustomTextProgramFiles
                 .OrderByDescending(customTextFile => customTextFile.UnlockDay)
                 .ThenByDescending(customTextFile => customTextFile.OrderPriority)
-                .ThenBy(customTextFile => customTextFile.FileNameOnDesktop).ToList();
+                .ThenBy(customTextFile => customTextFile.FileNameOnDesktop, StringComparer.Ordinal).ToList();
         }
 
         /// <summary>

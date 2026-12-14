@@ -79,6 +79,7 @@ namespace NewSafetyHelp.JSONParsing
             // Wait a frame.
             yield return null;
 
+            // Remove all caches.
             AudioCache.RemoveEntireCache();
             ImageCache.RemoveEntireCache();
 

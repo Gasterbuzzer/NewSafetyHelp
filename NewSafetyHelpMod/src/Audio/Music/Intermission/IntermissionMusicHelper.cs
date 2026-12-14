@@ -47,11 +47,17 @@ namespace NewSafetyHelp.Audio.Music.Intermission
 
             if (customCampaign == null)
             {
-                LoggingHelper.CampaignNullError();
                 return;
             }
 
-            if (customCampaign.CustomIntermissionMusic.Count <= 0)
+            if (GlobalVariables.arcadeMode
+                && customCampaign.ArcadeIntermissionMusic.Count <= 0)
+            {
+                return;
+            }
+
+            if (!GlobalVariables.arcadeMode
+                && customCampaign.CustomIntermissionMusic.Count <= 0)
             {
                 return;
             }
@@ -288,32 +294,65 @@ namespace NewSafetyHelp.Audio.Music.Intermission
 
             if (CustomCampaignGlobal.InCustomCampaign)
             {
-                List<CustomMusic> validCustomMusic = customCampaign.CustomIntermissionMusic
-                    .Where(clip =>
-                        {
-                            if (clip.OnlyPlayOnUnlockDay)
+                if (GlobalVariables.arcadeMode)
+                {
+                    List<CustomMusic> validCustomMusic = customCampaign.ArcadeIntermissionMusic
+                        .Where(clip =>
                             {
-                                if (clip.UnlockDay <= 0)
+                                if (clip.OnlyPlayOnUnlockDay)
                                 {
-                                    return 1 == GlobalVariables.currentDay;
+                                    if (clip.UnlockDay <= 0)
+                                    {
+                                        return 1 == GlobalVariables.currentDay;
+                                    }
+
+                                    return clip.UnlockDay == GlobalVariables.currentDay;
                                 }
 
-                                return clip.UnlockDay == GlobalVariables.currentDay;
+                                return clip.UnlockDay <= GlobalVariables.currentDay;
                             }
+                        ).ToList();
 
-                            return clip.UnlockDay <= GlobalVariables.currentDay;
-                        }
-                    ).ToList();
+                    LoggingHelper.DebugLog(() =>
+                        $"Custom Arcade Intermission Music Available: '{customCampaign.ArcadeIntermissionMusic.Count}'." +
+                        $" Valid: '{validCustomMusic.Count}'.");
 
-                LoggingHelper.DebugLog(() =>
-                    $"Custom Intermission Music Available: '{customCampaign.CustomIntermissionMusic.Count}'." +
-                    $" Valid: '{validCustomMusic.Count}'.");
-
-                if (!(validCustomMusic.Count <= 0))
+                    if (!(validCustomMusic.Count <= 0))
+                    {
+                        shouldPlayIntermission = true;
+                        int randomIndex = Random.Range(0, validCustomMusic.Count);
+                        return validCustomMusic[randomIndex];
+                    }
+                }
+                else
                 {
-                    shouldPlayIntermission = true;
-                    int randomIndex = Random.Range(0, validCustomMusic.Count);
-                    return validCustomMusic[randomIndex];
+                    List<CustomMusic> validCustomMusic = customCampaign.CustomIntermissionMusic
+                        .Where(clip =>
+                            {
+                                if (clip.OnlyPlayOnUnlockDay)
+                                {
+                                    if (clip.UnlockDay <= 0)
+                                    {
+                                        return 1 == GlobalVariables.currentDay;
+                                    }
+
+                                    return clip.UnlockDay == GlobalVariables.currentDay;
+                                }
+
+                                return clip.UnlockDay <= GlobalVariables.currentDay;
+                            }
+                        ).ToList();
+
+                    LoggingHelper.DebugLog(() =>
+                        $"Custom Intermission Music Available: '{customCampaign.CustomIntermissionMusic.Count}'." +
+                        $" Valid: '{validCustomMusic.Count}'.");
+
+                    if (!(validCustomMusic.Count <= 0))
+                    {
+                        shouldPlayIntermission = true;
+                        int randomIndex = Random.Range(0, validCustomMusic.Count);
+                        return validCustomMusic[randomIndex];
+                    }
                 }
             }
 

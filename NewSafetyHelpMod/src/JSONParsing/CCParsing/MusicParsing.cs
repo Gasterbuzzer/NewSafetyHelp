@@ -41,7 +41,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
             if (customCampaign != null)
             {
-                if (customMusic.IsIntermissionMusic)
+                if (customMusic.IsIntermissionMusic && customMusic.IsArcadeMusic)
+                {
+                    customCampaign.ArcadeIntermissionMusic.Add(customMusic);
+                }
+                else if (customMusic.IsIntermissionMusic)
                 {
                     customCampaign.CustomIntermissionMusic.Add(customMusic);
                 }

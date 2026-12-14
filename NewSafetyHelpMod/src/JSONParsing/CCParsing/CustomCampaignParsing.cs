@@ -104,7 +104,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                         LoggingHelper.DebugLog(() =>
                             $"DEBUG: Adding missing music to the custom campaign: '{customCampaignName}'.");
 
-                        if (missingMusic.IsIntermissionMusic)
+                        if (missingMusic.IsIntermissionMusic && missingMusic.IsArcadeMusic)
+                        {
+                            customCampaign.ArcadeIntermissionMusic.Add(missingMusic);
+                        }
+                        else if (missingMusic.IsIntermissionMusic)
                         {
                             customCampaign.CustomIntermissionMusic.Add(missingMusic);
                         }
