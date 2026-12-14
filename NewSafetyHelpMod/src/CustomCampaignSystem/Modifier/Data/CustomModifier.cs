@@ -165,6 +165,17 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = false
         };
 
+        public VariableChanged<List<string>> CustomArcadeIntermissionMusicPaths = new VariableChanged<List<string>>
+        {
+            Data = new List<string>()
+        };
+
+        public VariableChanged<List<RichAudioClip>> CustomArcadeIntermissionMusic =
+            new VariableChanged<List<RichAudioClip>>
+            {
+                Data = new List<RichAudioClip>()
+            };
+
         // Scorecard: Weekly Report Icon on Desktop
         public VariableChanged<Sprite> ScorecardIcon = new VariableChanged<Sprite>();
         public VariableChanged<Sprite> ApplicationScorecardIcon = new VariableChanged<Sprite>();

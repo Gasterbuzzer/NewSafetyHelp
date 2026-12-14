@@ -7,6 +7,7 @@ using NewSafetyHelp.Audio.Music.Data;
 using NewSafetyHelp.Callers.UI;
 using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
+using NewSafetyHelp.CustomCampaignSystem.Modifier.Data;
 using NewSafetyHelp.LoggingSystem;
 using UnityEngine;
 
@@ -50,14 +51,28 @@ namespace NewSafetyHelp.Audio.Music.Intermission
                 return;
             }
 
+            bool modifierContainedValidClips = false;
+
+            (bool foundModifier, VariableChanged<List<RichAudioClip>> value) customArcadeIntermissionMusic =
+                CustomCampaignGlobal.GetActiveModifierValue(c => c.CustomArcadeIntermissionMusic,
+                    vCs => vCs.HasChanged);
+
+            if (customArcadeIntermissionMusic.foundModifier
+                && customArcadeIntermissionMusic.value.Data.Count > 0)
+            {
+                modifierContainedValidClips = true;
+            }
+
             if (GlobalVariables.arcadeMode
-                && customCampaign.ArcadeIntermissionMusic.Count <= 0)
+                && customCampaign.ArcadeIntermissionMusic.Count <= 0
+                && !modifierContainedValidClips)
             {
                 return;
             }
 
             if (!GlobalVariables.arcadeMode
-                && customCampaign.CustomIntermissionMusic.Count <= 0)
+                && customCampaign.CustomIntermissionMusic.Count <= 0
+                && !modifierContainedValidClips)
             {
                 return;
             }
@@ -294,7 +309,40 @@ namespace NewSafetyHelp.Audio.Music.Intermission
 
             if (CustomCampaignGlobal.InCustomCampaign)
             {
-                if (GlobalVariables.arcadeMode)
+                bool modifierContainedValidClips = false;
+
+                (bool foundModifier, VariableChanged<List<RichAudioClip>> value) customArcadeIntermissionMusic =
+                    CustomCampaignGlobal.GetActiveModifierValue(c => c.CustomArcadeIntermissionMusic,
+                        vCs => vCs.HasChanged);
+
+                if (customArcadeIntermissionMusic.foundModifier
+                    && customArcadeIntermissionMusic.value.Data.Count > 0)
+                {
+                    modifierContainedValidClips = true;
+                }
+
+                if (GlobalVariables.arcadeMode
+                    && modifierContainedValidClips)
+                {
+                    LoggingHelper.DebugLog(() =>
+                        "Custom Arcade Intermission Music (Modifier) Available: " +
+                        $"'{customArcadeIntermissionMusic.value.Data.Count}'. " +
+                        $"Valid: '{customArcadeIntermissionMusic.value.Data.Count}'.");
+
+                    if (!(customArcadeIntermissionMusic.value.Data.Count <= 0))
+                    {
+                        shouldPlayIntermission = true;
+                        int randomIndex = Random.Range(0, customArcadeIntermissionMusic.value.Data.Count);
+                        return new CustomMusic
+                        {
+                            IsArcadeMusic = true,
+                            IsIntermissionMusic = true,
+
+                            MusicClip = customArcadeIntermissionMusic.value.Data[randomIndex]
+                        };
+                    }
+                }
+                else if (GlobalVariables.arcadeMode)
                 {
                     List<CustomMusic> validCustomMusic = customCampaign.ArcadeIntermissionMusic
                         .Where(clip =>
@@ -314,8 +362,8 @@ namespace NewSafetyHelp.Audio.Music.Intermission
                         ).ToList();
 
                     LoggingHelper.DebugLog(() =>
-                        $"Custom Arcade Intermission Music Available: '{customCampaign.ArcadeIntermissionMusic.Count}'." +
-                        $" Valid: '{validCustomMusic.Count}'.");
+                        $"Custom Arcade Intermission Music Available: '{customCampaign.ArcadeIntermissionMusic.Count}'. " +
+                        $"Valid: '{validCustomMusic.Count}'.");
 
                     if (!(validCustomMusic.Count <= 0))
                     {
@@ -344,8 +392,8 @@ namespace NewSafetyHelp.Audio.Music.Intermission
                         ).ToList();
 
                     LoggingHelper.DebugLog(() =>
-                        $"Custom Intermission Music Available: '{customCampaign.CustomIntermissionMusic.Count}'." +
-                        $" Valid: '{validCustomMusic.Count}'.");
+                        $"Custom Intermission Music Available: '{customCampaign.CustomIntermissionMusic.Count}'. " +
+                        $"Valid: '{validCustomMusic.Count}'.");
 
                     if (!(validCustomMusic.Count <= 0))
                     {

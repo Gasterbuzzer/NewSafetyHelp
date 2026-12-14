@@ -120,6 +120,23 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 }
             }
 
+            if (customModifier.CustomArcadeIntermissionMusicPaths.HasChanged)
+            {
+                for (int i = 0; i < customModifier.CustomArcadeIntermissionMusicPaths.Data.Count; i++)
+                {
+                    AudioParsingHelper.UpdateAudioAtLocation(jObjectParsed,
+                        customModifier.CustomArcadeIntermissionMusicPaths.Data[i],
+                        clip =>
+                        {
+                            customModifier.CustomArcadeIntermissionMusic.Data.Add(clip);
+
+                            customModifier.CustomArcadeIntermissionMusic.HasChanged = true;
+                        },
+                        jsonFolderPath, customModifier.CompressModifierArcadeMusic,
+                        "arcade_simple_intermission_music_list");
+                }
+            }
+
             // Add to correct campaign.
             CustomCampaign customCampaign = CustomCampaignGlobal.GetNamedCustomCampaign(customCampaignName);
 
@@ -304,6 +321,17 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             {
                 Data = false
             };
+
+            VariableChanged<List<string>> customArcadeIntermissionMusicPaths = new VariableChanged<List<string>>
+            {
+                Data = new List<string>()
+            };
+
+            VariableChanged<List<RichAudioClip>> customArcadeIntermissionMusic =
+                new VariableChanged<List<RichAudioClip>>
+                {
+                    Data = new List<RichAudioClip>()
+                };
 
             // (Scorecard) Weekly Report Icon on Desktop
             VariableChanged<Sprite> scorecardIcon = new VariableChanged<Sprite>();
@@ -999,6 +1027,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_enable_intermission_music",
                 ref enableIntermissionMusicInArcadeMode);
 
+            AudioParsingHelper.TryAssignAudioPathsListWithChangedBool(jObjectParsed,
+                "arcade_simple_intermission_music_list",
+                ref customArcadeIntermissionMusicPaths, jsonFolderPath, usermodFolderPath,
+                "Simple Modifier Arcade Intermission Music List");
+            
             /*
              * Scorecard
              */
@@ -1341,9 +1374,13 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 ArcadeRename = arcadeRename,
                 DisplayArcadeOnDesktop = displayArcadeOnDesktop,
                 CompressModifierArcadeMusic = compressModifierArcadeMusic,
+
                 CustomArcadeMusicPaths = customArcadeMusicPaths,
                 CustomArcadeMusic = customArcadeMusic,
+
                 EnableIntermissionMusicInArcadeMode = enableIntermissionMusicInArcadeMode,
+                CustomArcadeIntermissionMusicPaths = customArcadeIntermissionMusicPaths,
+                CustomArcadeIntermissionMusic = customArcadeIntermissionMusic,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,
