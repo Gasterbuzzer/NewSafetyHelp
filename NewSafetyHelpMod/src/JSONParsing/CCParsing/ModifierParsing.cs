@@ -333,6 +333,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                     Data = new List<RichAudioClip>()
                 };
 
+            VariableChanged<bool> arcadeAlwaysEnableSkipCallWaitButton = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
             // (Scorecard) Weekly Report Icon on Desktop
             VariableChanged<Sprite> scorecardIcon = new VariableChanged<Sprite>();
             VariableChanged<Sprite> applicationScorecardIcon = new VariableChanged<Sprite>();
@@ -1031,7 +1036,10 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 "arcade_simple_intermission_music_list",
                 ref customArcadeIntermissionMusicPaths, jsonFolderPath, usermodFolderPath,
                 "Simple Modifier Arcade Intermission Music List");
-            
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_enable_skip_wait_time_button",
+                ref arcadeAlwaysEnableSkipCallWaitButton);
+
             /*
              * Scorecard
              */
@@ -1381,6 +1389,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 EnableIntermissionMusicInArcadeMode = enableIntermissionMusicInArcadeMode,
                 CustomArcadeIntermissionMusicPaths = customArcadeIntermissionMusicPaths,
                 CustomArcadeIntermissionMusic = customArcadeIntermissionMusic,
+
+                ArcadeAlwaysEnableSkipCallWaitButton = arcadeAlwaysEnableSkipCallWaitButton,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,

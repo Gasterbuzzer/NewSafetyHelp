@@ -1136,10 +1136,26 @@ namespace NewSafetyHelp.Callers.UI
                 {
                     CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
 
-                    if (customCampaign != null
-                        && customCampaign.AlwaysSkipCallButton)
+                    if (customCampaign != null)
                     {
-                        CustomDesktopHelper.GetCallSkipButton().SetActive(true);
+                        if (!GlobalVariables.arcadeMode
+                            && customCampaign.AlwaysSkipCallButton)
+                        {
+                            CustomDesktopHelper.GetCallSkipButton().SetActive(true);
+                        }
+                        else if (GlobalVariables.arcadeMode)
+                        {
+                            (bool foundModifier, VariableChanged<bool> value) arcadeAlwaysEnableSkipCallWaitButton =
+                                CustomCampaignGlobal.GetActiveModifierValue(
+                                    c => c.ArcadeAlwaysEnableSkipCallWaitButton,
+                                    vCs => vCs.HasChanged);
+
+                            if (arcadeAlwaysEnableSkipCallWaitButton.foundModifier
+                                && arcadeAlwaysEnableSkipCallWaitButton.value.Data)
+                            {
+                                CustomDesktopHelper.GetCallSkipButton().SetActive(true);
+                            }
+                        }
                     }
                 }
 
