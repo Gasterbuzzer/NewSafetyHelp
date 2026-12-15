@@ -268,9 +268,11 @@ namespace NewSafetyHelp.ARG.Achievements
         public static void UnlockIKnowThisOneAchievement(float holdTime)
         {
             if (!ARGAchievementSave.WaitIKnowThisOne.AchievementPreference.Value
-                && Time.time - holdTime <= 5f)
+                && Time.time - holdTime <= 10f)
             {
-                LoggingHelper.TestLog($"TIME: {Time.time} and hold time: {holdTime} and time difference: {Time.time - holdTime}");
+                LoggingHelper.DebugLog("Achievement Time: " +
+                                       $"TIME: {Time.time} and hold time: {holdTime} " +
+                                       $"and time difference: {Time.time - holdTime}.");
                 UnlockAchievement(ARGAchievementSave.WaitIKnowThisOne);
             }
         }
