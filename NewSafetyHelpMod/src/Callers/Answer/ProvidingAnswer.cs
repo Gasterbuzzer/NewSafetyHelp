@@ -279,11 +279,22 @@ namespace NewSafetyHelp.Callers.Answer
 
                 if (__instance.arcadeMode)
                 {
+                    // We clear the caller timer routine, as it may be that we ran out of time which ergo means that 
+                    // we are submitting, which means we clear the timer.
+                    if (__instance.callTimerRoutine != null)
+                    {
+                        __instance.callTimerRoutine = null;
+
+                        LoggingHelper.DebugLog("Cleared remaining arcade call timer in SubmitAnswerPatch.");
+                    }
+
                     if (CustomCampaignGlobal.InCustomCampaign)
                     {
                         // Dynamic Caller.
                         if (__instance.currentCustomCaller.callerMonster == null)
                         {
+                            GlobalVariables.mainCanvasScript.NoCallerWindow();
+
                             bool replacedArcadeCaller = false;
 
                             CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
@@ -293,7 +304,8 @@ namespace NewSafetyHelp.Callers.Answer
                                 replacedArcadeCaller = ArcadeHelper.ReplaceArcadeCaller(__instance, customCampaign);
                             }
 
-                            LoggingHelper.DebugLog($"Replaced Arcade Caller? '{replacedArcadeCaller}'.");
+                            LoggingHelper.DebugLog($"Replaced Arcade Caller? '{replacedArcadeCaller}'.",
+                                LoggingHelper.LoggingCategory.ARCADE);
 
                             if (!replacedArcadeCaller)
                             {
@@ -304,7 +316,12 @@ namespace NewSafetyHelp.Callers.Answer
                             LoggingHelper.DebugLog("Dynamic Arcade Caller. No submitting. " +
                                                    "Not counted to arcade combo.");
 
-                            GlobalVariables.mainCanvasScript.NoCallerWindow();
+                            LoggingHelper.DebugLog(
+                                "Starting new call routine. (Submit Answer) (Replaced Arcade Caller)",
+                                LoggingHelper.LoggingCategory.ARCADE);
+
+                            __instance.StartCoroutine(newCallRoutineDefaultValues);
+
                             return false;
                         }
                     }
@@ -672,8 +689,17 @@ namespace NewSafetyHelp.Callers.Answer
 
                     if (GlobalVariables.arcadeMode)
                     {
-                        GlobalVariables.callerControllerScript.StopCoroutine(GlobalVariables.callerControllerScript
-                            .callTimerRoutine);
+                        CallerController callerController = GlobalVariables.callerControllerScript;
+
+                        if (callerController.callTimerRoutine != null)
+                        {
+                            callerController.StopCoroutine(callerController.callTimerRoutine);
+
+                            callerController.callTimerRoutine = null;
+
+                            LoggingHelper.DebugLog("Stopped the arcade call timer routine.",
+                                LoggingHelper.LoggingCategory.ARCADE);
+                        }
                     }
 
                     yield return new WaitForSeconds(Random.Range(4, 6));

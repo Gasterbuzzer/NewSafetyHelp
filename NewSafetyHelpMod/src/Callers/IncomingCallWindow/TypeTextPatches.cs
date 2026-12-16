@@ -179,7 +179,7 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                                 if (callPopup.activeInHierarchy)
                                 {
                                     holdButtonTextMeshProUGUI.text = originalHoldButtonText;
-                                    //callPopupCallWindowBehavior.HoldButton();
+                                    callPopupCallWindowBehavior.HoldButton();
                                 }
                             }
                         }

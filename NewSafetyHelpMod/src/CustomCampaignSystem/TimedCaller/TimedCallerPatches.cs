@@ -117,12 +117,14 @@ namespace NewSafetyHelp.CustomCampaignSystem.TimedCaller
                     {
                         CustomCampaign customCampaign = CustomCampaignGlobal.GetActiveCustomCampaign();
 
-                        if (customCampaign.ArcadeStartTimerOnHold.Data)
+                        if (customCampaign.ArcadeStartTimerOnHold.Data
+                            && playHoldMusic)
                         {
                             CallerProfile currentCallerProfile =
-                                GlobalVariables.callerControllerScript.currentCallerProfile;
+                                GlobalVariables.callerControllerScript.currentCustomCaller;
 
-                            if (currentCallerProfile.callerMonster != null)
+                            if (currentCallerProfile != null
+                                && currentCallerProfile.callerMonster != null)
                             {
                                 LoggingHelper.DebugLog(() =>
                                         "Started call timer routine in hold button close patch " +
