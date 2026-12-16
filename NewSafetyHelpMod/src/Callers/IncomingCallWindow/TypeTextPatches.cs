@@ -155,6 +155,17 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                                     LoggingHelper.DebugLog($"Call Timeout duration: '{DefaultCallTimeoutTime}'.");
                                 }
 
+                                float updateRate = 1.0f;
+                                
+                                (bool foundModifier, VariableChanged<float> value) arcadeCallTimeTextUpdateRate =
+                                    CustomCampaignGlobal.GetActiveModifierValue(c => c.ArcadeCallTimeTextUpdateRate,
+                                        vCs => vCs.HasChanged);
+
+                                if (arcadeCallTimeTextUpdateRate.foundModifier)
+                                {
+                                    updateRate = arcadeCallTimeTextUpdateRate.value.Data;
+                                }
+
                                 float currentTime = 0.0f;
 
                                 while (currentTime < maxTimeoutTime)
@@ -162,8 +173,8 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                                     holdButtonTextMeshProUGUI.text =
                                         $"{originalHoldButtonText} - {maxTimeoutTime - currentTime}s";
 
-                                    currentTime += 1.0f;
-                                    yield return new WaitForSeconds(1.0f);
+                                    currentTime += updateRate;
+                                    yield return new WaitForSeconds(updateRate);
                                 }
 
                                 holdButtonTextMeshProUGUI.text =
