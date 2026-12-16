@@ -139,9 +139,9 @@
         <Compile Include="src\ARG\Achievements\CustomAchievement.cs" />
         <Compile Include="src\ARG\Achievements\GUI\AchievementPatches\InGameAchievementPatches.cs" />
         <Compile Include="src\ARG\Achievements\GUI\AchievementPopup\AchievementPopupGUI.cs" />
-        <Compile Include="src\ARG\Achievements\GUI\ARGAchievementClickEvent.cs" />
-        <Compile Include="src\ARG\Achievements\GUI\ARGAchievementListElement.cs" />
-        <Compile Include="src\ARG\Achievements\GUI\ARGAchievementLogic.cs" />
+        <Compile Include="src\ARG\Achievements\GUI\AchievementPopup\ARGAchievementPopupLogic.cs" />
+        <Compile Include="src\ARG\Achievements\GUI\ARGAchievementClickEventDesktopIcon.cs" />
+        <Compile Include="src\ARG\Achievements\GUI\ARGAchievementListTrackerElementScript.cs" />
         <Compile Include="src\ARG\Achievements\GUI\ARGAchievements.cs" />
         <Compile Include="src\ARG\ARGGUI\ARGDesktopVideo.cs" />
         <Compile Include="src\ARG\ARGHelper.cs" />

@@ -3,6 +3,7 @@ using System.Reflection;
 using NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches;
 using NewSafetyHelp.Callers.CallerModel;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
+using NewSafetyHelp.LoggingSystem;
 using UnityEngine;
 
 namespace NewSafetyHelp.CustomCampaignSystem.TimedCaller
@@ -118,7 +119,17 @@ namespace NewSafetyHelp.CustomCampaignSystem.TimedCaller
 
                         if (customCampaign.ArcadeStartTimerOnHold.Data)
                         {
-                            GlobalVariables.callerControllerScript.StartCallTimerRoutine();
+                            CallerProfile currentCallerProfile =
+                                GlobalVariables.callerControllerScript.currentCallerProfile;
+
+                            if (currentCallerProfile.callerMonster != null)
+                            {
+                                LoggingHelper.DebugLog(() =>
+                                        "Started call timer routine in hold button close patch " +
+                                        $"(Entry: '{currentCallerProfile.callerMonster}').",
+                                    LoggingHelper.LoggingCategory.ARCADE);
+                                GlobalVariables.callerControllerScript.StartCallTimerRoutine();
+                            }
                         }
                     }
                 }

@@ -19,7 +19,7 @@ namespace NewSafetyHelp.ARG.Achievements
         public readonly bool SmallerTitle;
 
         /// <summary>
-        /// Constructor for custom achievement.
+        /// Constructor for custom achievement. (Without storing)
         /// </summary>
         /// <param name="achievementName">Name of the achievement.</param>
         /// <param name="achievementDescription">Description of the achievement.</param>

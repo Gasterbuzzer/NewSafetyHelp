@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
-namespace NewSafetyHelp.ARG.Achievements.GUI
+namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup
 {
-    public static class ARGAchievementLogic
+    public static class ARGAchievementPopupLogic
     {
         // GameObject References
         private static GameObject achievementPopup;

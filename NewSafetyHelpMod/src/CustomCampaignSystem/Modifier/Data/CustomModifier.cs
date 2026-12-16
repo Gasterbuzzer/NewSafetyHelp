@@ -181,6 +181,21 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = false
         };
 
+        public VariableChanged<bool> ArcadeEnableCallTimeOut = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
+        public VariableChanged<float> ArcadeCallTimeOutTime = new VariableChanged<float>
+        {
+            Data = 3.0f
+        };
+
+        public VariableChanged<float> ArcadeCallTimeTextUpdateRate = new VariableChanged<float>
+        {
+            Data = 1.0f
+        };
+
         // Scorecard: Weekly Report Icon on Desktop
         public VariableChanged<Sprite> ScorecardIcon = new VariableChanged<Sprite>();
         public VariableChanged<Sprite> ApplicationScorecardIcon = new VariableChanged<Sprite>();

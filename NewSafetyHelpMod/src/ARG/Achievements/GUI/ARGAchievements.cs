@@ -1,4 +1,5 @@
 ﻿using JetBrains.Annotations;
+using NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup;
 using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
 using NewSafetyHelp.ImportFiles;
@@ -39,14 +40,14 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             // Change Icon.
             achievementProgram.transform.GetComponent<Image>().sprite = EmbedLoader.AdminIcon;
 
-            ARGAchievementClickEvent argAchievementClickEventComponent =
-                achievementProgram.AddComponent<ARGAchievementClickEvent>();
+            ARGAchievementClickEventDesktopIcon argAchievementClickEventDesktopIconComponent =
+                achievementProgram.AddComponent<ARGAchievementClickEventDesktopIcon>();
 
             Button doubleClickButton = achievementProgram.GetComponent<Button>();
 
             doubleClickButton.onClick.RemoveAllListeners(); // Remove all previous on click events.
 
-            doubleClickButton.onClick.AddListener(argAchievementClickEventComponent.OpenAchievementPopup);
+            doubleClickButton.onClick.AddListener(argAchievementClickEventDesktopIconComponent.OpenAchievementPopup);
 
             achievementProgram.SetActive(true);
 
@@ -57,7 +58,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             GameObject achievementWindow = Object
                 .Instantiate(mainMenuCanvas.transform.GetChild(4).gameObject, mainMenuCanvas.transform).gameObject;
 
-            ARGAchievementLogic.SetAchievementPopup(achievementWindow);
+            ARGAchievementPopupLogic.SetAchievementPopup(achievementWindow);
 
             // Rename Program
             achievementWindow.name = "AchievementWindow";
@@ -85,7 +86,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             Object.Destroy(buttonComponents[0]);
 
             buttonComponents[1].onClick.RemoveAllListeners();
-            buttonComponents[1].onClick.AddListener(ARGAchievementLogic.CloseAchievementPopup);
+            buttonComponents[1].onClick.AddListener(ARGAchievementPopupLogic.CloseAchievementPopup);
 
             // Resize the Window
             GameObject scrollView = achievementWindow.transform.GetChild(1).gameObject;
@@ -156,7 +157,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
             achievementBox.AddComponent<CanvasGroup>().blocksRaycasts = false;
 
             // Add for enable
-            achievementBox.AddComponent<ARGAchievementListElement>().Initialize(achievement);
+            achievementBox.AddComponent<ARGAchievementListTrackerElementScript>().Initialize(achievement);
 
             RectTransform achievementBoxRectTransform = achievementBox.GetComponent<RectTransform>();
             achievementBoxRectTransform.sizeDelta = new Vector2(AchievementBoxWidth, AchievementBoxHeight);

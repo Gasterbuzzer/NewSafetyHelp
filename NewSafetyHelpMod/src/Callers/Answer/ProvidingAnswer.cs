@@ -336,6 +336,10 @@ namespace NewSafetyHelp.Callers.Answer
                             ArcadeHelper.DisableCurrentArcadeCaller();
                         }
 
+                        LoggingHelper.DebugLog("Started new coroutine for new caller. (Submit Answer) " +
+                                               "(Arcade) " +
+                                               "(Answer correct)");
+
                         // OLD: this.StartCoroutine(this.NewCallRoutine(maxTime: 10f));
                         __instance.StartCoroutine(newCallRoutineTenValue);
 
@@ -393,6 +397,10 @@ namespace NewSafetyHelp.Callers.Answer
                         }
                         else
                         {
+                            LoggingHelper.DebugLog("Started new coroutine for new caller. (Submit Answer) " +
+                                                   "(Arcade) " +
+                                                   "(Answer wrong)");
+
                             // OLD: __instance.StartCoroutine(__instance.NewCallRoutine(maxTime: 10f));
                             __instance.StartCoroutine(newCallRoutineTenValue);
                         }
@@ -460,6 +468,9 @@ namespace NewSafetyHelp.Callers.Answer
 
                             if (showGameoverCaller)
                             {
+                                LoggingHelper.DebugLog("Started new coroutine for new caller. (Submit Answer) " +
+                                                       "(Game Over Caller)");
+
                                 //__instance.StartCoroutine(__instance.NewCallRoutine());
                                 __instance.StartCoroutine(newCallRoutineDefaultValues);
 
@@ -474,6 +485,8 @@ namespace NewSafetyHelp.Callers.Answer
                         {
                             // We are in the DLC and our cheer score is less than the threshold,
                             // we show the last game over caller.
+
+                            LoggingHelper.DebugLog("Started new coroutine for new caller. (Submit Answer) (DLC)");
 
                             //__instance.StartCoroutine(__instance.NewCallRoutine());
                             __instance.StartCoroutine(newCallRoutineDefaultValues);
@@ -593,6 +606,8 @@ namespace NewSafetyHelp.Callers.Answer
                     // Next caller after providing an answer.
                     if (__instance.currentCallerID + 1 < __instance.callers.Length)
                     {
+                        LoggingHelper.DebugLog("Started new coroutine for new caller. (Submit Answer)");
+
                         // OLD: __instance.StartCoroutine(__instance.NewCallRoutine()); 
                         __instance.StartCoroutine(newCallRoutineDefaultValues);
                         GlobalVariables.mainCanvasScript.NoCallerWindow();

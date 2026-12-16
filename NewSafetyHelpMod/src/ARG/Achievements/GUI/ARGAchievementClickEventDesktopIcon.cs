@@ -1,8 +1,9 @@
-﻿using UnityEngine;
+﻿using NewSafetyHelp.ARG.Achievements.GUI.AchievementPopup;
+using UnityEngine;
 
 namespace NewSafetyHelp.ARG.Achievements.GUI
 {
-    public class ARGAchievementClickEvent : MonoBehaviour
+    public class ARGAchievementClickEventDesktopIcon : MonoBehaviour
     {
         private float lastClickTime;
         private const float DoubleClickThreshold = 0.3f;
@@ -16,7 +17,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI
 
             if (timeSinceLastClick <= DoubleClickThreshold)
             {
-                ARGAchievementLogic.OpenAchievementPopup();
+                ARGAchievementPopupLogic.OpenAchievementPopup();
             }
 
             lastClickTime = Time.time;

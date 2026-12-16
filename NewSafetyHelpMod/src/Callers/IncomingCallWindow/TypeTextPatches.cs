@@ -1,8 +1,9 @@
 ﻿using System.Collections;
-using NewSafetyHelp.ARG.Achievements;
 using NewSafetyHelp.CustomCampaignSystem;
 using NewSafetyHelp.CustomCampaignSystem.CustomCampaignModel;
+using NewSafetyHelp.CustomCampaignSystem.Modifier.Data;
 using NewSafetyHelp.LoggingSystem;
+using TMPro;
 using UnityEngine;
 
 namespace NewSafetyHelp.Callers.IncomingCallWindow
@@ -12,6 +13,8 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
         [HarmonyLib.HarmonyPatch(typeof(CallWindowBehavior), "TypeText", typeof(CallerProfile), typeof(bool))]
         public static class TypeTextPatch
         {
+            private const float DefaultCallTimeoutTime = 3.0f;
+
             /// <summary>
             /// Patches the type text function to not cut off letters at the end.
             /// </summary>
@@ -45,7 +48,9 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                 int counter = 0;
                 float waitTime = 0;
 
-                if (profile.callerClip != null && profile.callerClip.clip != null) // If we have a valid clip.
+                // If we have a valid clip.
+                if (profile.callerClip != null
+                    && profile.callerClip.clip != null)
                 {
                     waitTime = profile.callerClip.clip.length / characterCount;
                 }
@@ -101,12 +106,81 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
 
                             if (!customCampaign.ArcadeStartTimerOnHold.Data)
                             {
+                                LoggingHelper.DebugLog("Started call timer routine in type text patch.",
+                                    LoggingHelper.LoggingCategory.ARCADE);
                                 GlobalVariables.callerControllerScript.StartCallTimerRoutine();
                             }
                             else
                             {
                                 LoggingHelper.DebugLog(
                                     "Custom Campaign only starts timer on hold. Skipping timer start.");
+                            }
+
+                            (bool foundModifier, VariableChanged<bool> value) arcadeEnableCallTimeOut =
+                                CustomCampaignGlobal.GetActiveModifierValue(c => c.ArcadeEnableCallTimeOut,
+                                    vCs => vCs.HasChanged);
+
+                            if (arcadeEnableCallTimeOut.foundModifier
+                                && arcadeEnableCallTimeOut.value.Data)
+                            {
+                                LoggingHelper.DebugLog("Arcade Caller has call timeout enabled.");
+
+                                (bool foundModifier, VariableChanged<float> value) arcadeCallTimeOutTime =
+                                    CustomCampaignGlobal.GetActiveModifierValue(c => c.ArcadeCallTimeOutTime,
+                                        vCs => vCs.HasChanged);
+
+                                GameObject callPopup = GameObject.Find("MainCanvas").transform.Find("CallPopup")
+                                    .gameObject;
+
+                                CallWindowBehavior callPopupCallWindowBehavior =
+                                    callPopup.GetComponent<CallWindowBehavior>();
+
+                                TextMeshProUGUI holdButtonTextMeshProUGUI =
+                                    callPopupCallWindowBehavior.holdButton.transform.GetChild(0)
+                                        .GetComponent<TextMeshProUGUI>();
+
+                                string originalHoldButtonText = "PUT ON HOLD";
+
+                                float maxTimeoutTime = DefaultCallTimeoutTime;
+
+                                if (arcadeCallTimeOutTime.foundModifier)
+                                {
+                                    LoggingHelper.DebugLog("Call Timeout duration (Modifier): " +
+                                                           $"'{arcadeCallTimeOutTime.value.Data}'.");
+
+                                    maxTimeoutTime = arcadeCallTimeOutTime.value.Data;
+                                }
+                                else
+                                {
+                                    LoggingHelper.DebugLog($"Call Timeout duration: '{DefaultCallTimeoutTime}'.");
+                                }
+
+                                float currentTime = 0.0f;
+
+                                while (currentTime < maxTimeoutTime)
+                                {
+                                    holdButtonTextMeshProUGUI.text =
+                                        $"{originalHoldButtonText} - {maxTimeoutTime - currentTime}s";
+
+                                    currentTime += 1.0f;
+                                    yield return new WaitForSeconds(1.0f);
+                                }
+
+                                holdButtonTextMeshProUGUI.text =
+                                    $"{originalHoldButtonText} - {maxTimeoutTime - currentTime}s";
+
+                                yield return new WaitForSeconds(maxTimeoutTime - currentTime);
+
+                                holdButtonTextMeshProUGUI.text =
+                                    $"{originalHoldButtonText} - 0s";
+
+                                yield return new WaitForSeconds(0.1f);
+
+                                if (callPopup.activeInHierarchy)
+                                {
+                                    holdButtonTextMeshProUGUI.text = originalHoldButtonText;
+                                    //callPopupCallWindowBehavior.HoldButton();
+                                }
                             }
                         }
                     }

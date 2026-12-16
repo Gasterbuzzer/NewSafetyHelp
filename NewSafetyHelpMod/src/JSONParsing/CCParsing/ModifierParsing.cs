@@ -338,6 +338,21 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = false
             };
 
+            VariableChanged<bool> arcadeEnableCallTimeOut = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
+            VariableChanged<float> arcadeCallTimeOutTime = new VariableChanged<float>
+            {
+                Data = 3.0f
+            };
+
+            VariableChanged<float> arcadeCallTimeTextUpdateRate = new VariableChanged<float>
+            {
+                Data = 1.0f
+            };
+
             // (Scorecard) Weekly Report Icon on Desktop
             VariableChanged<Sprite> scorecardIcon = new VariableChanged<Sprite>();
             VariableChanged<Sprite> applicationScorecardIcon = new VariableChanged<Sprite>();
@@ -1040,6 +1055,15 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_enable_skip_wait_time_button",
                 ref arcadeAlwaysEnableSkipCallWaitButton);
 
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_enable_timeout",
+                ref arcadeEnableCallTimeOut);
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_timeout_duration",
+                ref arcadeCallTimeOutTime);
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_timeout_update_text_rate",
+                ref arcadeCallTimeTextUpdateRate);
+
             /*
              * Scorecard
              */
@@ -1391,6 +1415,10 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 CustomArcadeIntermissionMusic = customArcadeIntermissionMusic,
 
                 ArcadeAlwaysEnableSkipCallWaitButton = arcadeAlwaysEnableSkipCallWaitButton,
+
+                ArcadeEnableCallTimeOut = arcadeEnableCallTimeOut,
+                ArcadeCallTimeOutTime = arcadeCallTimeOutTime,
+                ArcadeCallTimeTextUpdateRate = arcadeCallTimeTextUpdateRate,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,

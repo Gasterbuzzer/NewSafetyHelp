@@ -31,7 +31,7 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                 if (GlobalVariables.callerControllerScript.currentCallerID ==
                     GlobalVariables.callerControllerScript.callers.Length - 1)
                 {
-                    if (CustomCampaignGlobal.InCustomCampaign) // If we are not in the main campaign.
+                    if (CustomCampaignGlobal.InCustomCampaign)
                     {
                         LoggingHelper.InfoLog("Playing custom ending cutscene.", consoleColor: ConsoleColor.Green);
 
@@ -128,7 +128,8 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                     GlobalVariables.UISoundControllerScript.PlayUISound(GlobalVariables.UISoundControllerScript
                         .disconnect);
 
-                    if (CustomCampaignGlobal.InCustomCampaign && !GlobalVariables.arcadeMode)
+                    if (CustomCampaignGlobal.InCustomCampaign 
+                        && !GlobalVariables.arcadeMode)
                     {
                         // If the next caller is the last, and we skip it (Consequence caller that we got right).
                         int checkResult =

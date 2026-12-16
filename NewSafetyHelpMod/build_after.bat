@@ -27,7 +27,7 @@ if errorlevel 1 (
 
 REM Define source and destination paths
 set "source_file=%CD%\NewSafetyHelp.dll"
-echo Starting copying of mod dll to game folder.
+echo Starting copying of mod DLL to game folder.
 echo Current directory is: %CD%
 
 REM Read the destination folder from the config file

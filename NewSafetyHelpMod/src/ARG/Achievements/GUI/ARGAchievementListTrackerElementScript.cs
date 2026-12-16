@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace NewSafetyHelp.ARG.Achievements.GUI
 {
-    public class ARGAchievementListElement : MonoBehaviour
+    public class ARGAchievementListTrackerElementScript : MonoBehaviour
     {
         private TextMeshProUGUI descriptionTextMeshPro;
         private TextMeshProUGUI titleTextMeshPro;

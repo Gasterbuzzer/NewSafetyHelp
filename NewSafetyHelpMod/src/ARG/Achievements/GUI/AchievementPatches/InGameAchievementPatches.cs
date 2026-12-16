@@ -53,7 +53,7 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches
         }
 
         /// <summary>
-        /// Checks if there are any achievements to be unlocked on submit.
+        /// Checks if there are any achievements to be unlocked or events that are supposed to happen on submit.
         /// </summary>
         public static void CheckARGAchievementsSubmit()
         {

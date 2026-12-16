@@ -2,8 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using NewSafetyHelp.ARG;
-using NewSafetyHelp.ARG.Achievements;
 using NewSafetyHelp.Audio;
 using NewSafetyHelp.Callers.CallerModel;
 using NewSafetyHelp.CustomCampaignSystem;
@@ -990,7 +988,8 @@ namespace NewSafetyHelp.Callers
                         yield break;
                     }
 
-                    if (customCampaign.EnableCustomWaitBetweenCallers)
+                    if (!GlobalVariables.arcadeMode
+                        && customCampaign.EnableCustomWaitBetweenCallers)
                     {
                         float? waitTimeBetweenCallersCustomCampaign = RandomFromList.GetRandomFromList(
                             customCampaign.WaitBetweenCallers);
@@ -1024,7 +1023,9 @@ namespace NewSafetyHelp.Callers
                     if (GlobalVariables.arcadeMode
                         && GlobalVariables.callerControllerScript.callTimerRoutine != null)
                     {
-                        LoggingHelper.DebugLog("Prevented double call, there is a caller already active.");
+                        LoggingHelper.DebugLog("(Maybe pointless? I still don't prevent it) " +
+                                               "Prevented double call, there is a caller already active.");
+                        //GlobalVariables.mainCanvasScript.callWindow.SetActive(true);
                     }
                     else
                     {
