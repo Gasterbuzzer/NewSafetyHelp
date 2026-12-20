@@ -358,6 +358,16 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = false
             };
 
+            VariableChanged<List<string>> arcadeRandomStartTexts = new VariableChanged<List<string>>
+            {
+                Data = new List<string>()
+            };
+
+            VariableChanged<List<string>> arcadeRandomEndTexts = new VariableChanged<List<string>>
+            {
+                Data = new List<string>()
+            };
+
             // (Scorecard) Weekly Report Icon on Desktop
             VariableChanged<Sprite> scorecardIcon = new VariableChanged<Sprite>();
             VariableChanged<Sprite> applicationScorecardIcon = new VariableChanged<Sprite>();
@@ -1072,6 +1082,12 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_lock_in_submit_answer",
                 ref arcadeSubmitAnswerAreLockedIn);
 
+            ParsingHelper.TryAssignListOrSingleElementVariableChanged(jObjectParsed, "arcade_random_start_texts",
+                ref arcadeRandomStartTexts);
+
+            ParsingHelper.TryAssignListOrSingleElementVariableChanged(jObjectParsed, "arcade_random_end_texts",
+                ref arcadeRandomEndTexts);
+
             /*
              * Scorecard
              */
@@ -1429,6 +1445,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 ArcadeCallTimeTextUpdateRate = arcadeCallTimeTextUpdateRate,
 
                 ArcadeSubmitAnswerAreLockedIn = arcadeSubmitAnswerAreLockedIn,
+
+                ArcadeRandomStartTexts = arcadeRandomStartTexts,
+                ArcadeRandomEndTexts = arcadeRandomEndTexts,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,
