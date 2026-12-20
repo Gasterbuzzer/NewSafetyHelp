@@ -1196,32 +1196,34 @@ namespace NewSafetyHelp.Callers.UI
             private static IEnumerator CustomClockInAnimation(Image clockInAnimationImage,
                 List<Sprite> clockInAnimation, float clockInAnimationDuration)
             {
-                if (clockInAnimation.Count <= 0)
+                int frameCount = clockInAnimation.Count;
+
+                if (frameCount <= 0)
                 {
                     LoggingHelper.WarningLog("Provided clock in animation has no images/frames to show.");
                     yield break;
                 }
 
-                float frameLength = clockInAnimationDuration / clockInAnimation.Count;
+                float frameLength = clockInAnimationDuration / frameCount;
 
                 clockInAnimationImage.sprite = clockInAnimation[0];
 
-                int frameIndex = 0;
+                float animationStart = Time.time;
+                int lastShownIndex = 0;
 
                 while (true)
                 {
-                    clockInAnimationImage.sprite = clockInAnimation[frameIndex];
+                    float elapsedTime = Time.time - animationStart;
 
-                    yield return new WaitForSeconds(frameLength);
+                    int frameIndex = Mathf.FloorToInt(elapsedTime / frameLength) % frameCount;
 
-                    if (frameIndex >= clockInAnimation.Count - 1)
+                    if (lastShownIndex != frameIndex)
                     {
-                        frameIndex = 0;
+                        clockInAnimationImage.sprite = clockInAnimation[frameIndex];
+                        lastShownIndex = frameIndex;
                     }
-                    else
-                    {
-                        frameIndex++;
-                    }
+
+                    yield return null;
                 }
             }
         }
