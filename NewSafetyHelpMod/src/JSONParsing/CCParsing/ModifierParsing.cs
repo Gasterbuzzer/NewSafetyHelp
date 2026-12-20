@@ -368,6 +368,21 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = new List<string>()
             };
 
+            VariableChanged<bool> arcadeEnableQuickSubmitBonusPoints = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
+            VariableChanged<float> arcadeQuickSubmitBonusPoints = new VariableChanged<float>
+            {
+                Data = 20f
+            };
+
+            VariableChanged<float> arcadeQuickSubmitSecondsPassed = new VariableChanged<float>
+            {
+                Data = 10f
+            };
+
             // (Scorecard) Weekly Report Icon on Desktop
             VariableChanged<Sprite> scorecardIcon = new VariableChanged<Sprite>();
             VariableChanged<Sprite> applicationScorecardIcon = new VariableChanged<Sprite>();
@@ -1088,6 +1103,15 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignListOrSingleElementVariableChanged(jObjectParsed, "arcade_random_end_texts",
                 ref arcadeRandomEndTexts);
 
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_enable_quick_submit_bonus_points",
+                ref arcadeEnableQuickSubmitBonusPoints);
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_quick_submit_bonus_points",
+                ref arcadeQuickSubmitBonusPoints);
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_quick_submit_seconds_passed",
+                ref arcadeQuickSubmitSecondsPassed);
+
             /*
              * Scorecard
              */
@@ -1448,6 +1472,10 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
                 ArcadeRandomStartTexts = arcadeRandomStartTexts,
                 ArcadeRandomEndTexts = arcadeRandomEndTexts,
+
+                ArcadeEnableQuickSubmitBonusPoints = arcadeAlwaysEnableSkipCallWaitButton,
+                ArcadeQuickSubmitBonusPoints = arcadeQuickSubmitBonusPoints,
+                ArcadeQuickSubmitSecondsPassed = arcadeQuickSubmitSecondsPassed,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,

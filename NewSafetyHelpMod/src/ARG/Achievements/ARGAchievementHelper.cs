@@ -265,10 +265,11 @@ namespace NewSafetyHelp.ARG.Achievements
         /// Unlocks the 'Wait I know this One' achievement.
         /// </summary>
         /// <param name="holdTime">What the last hold time was.</param>
-        public static void UnlockIKnowThisOneAchievement(float holdTime)
+        /// <param name="submitTime">What the time was during submit. (Right now)</param>
+        public static void UnlockIKnowThisOneAchievement(float holdTime, float submitTime)
         {
             if (!ARGAchievementSave.WaitIKnowThisOne.AchievementPreference.Value
-                && Time.time - holdTime <= 10f)
+                && submitTime - holdTime <= 10f)
             {
                 LoggingHelper.DebugLog("Achievement Time: " +
                                        $"TIME: {Time.time} and hold time: {holdTime} " +

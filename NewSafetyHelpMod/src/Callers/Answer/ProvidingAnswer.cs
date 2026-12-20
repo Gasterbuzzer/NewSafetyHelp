@@ -370,7 +370,63 @@ namespace NewSafetyHelp.Callers.Answer
                             num = 10f;
                         }
 
-                        __instance.playerScore += __instance.pointsPerCall * num;
+                        float pointsPerCall = __instance.pointsPerCall;
+
+                        (bool foundModifier, VariableChanged<bool> value) arcadeEnableQuickSubmitBonusPoints =
+                            CustomCampaignGlobal.GetActiveModifierValue(
+                                c => c.ArcadeEnableQuickSubmitBonusPoints,
+                                vCs => vCs.HasChanged);
+
+                        if (arcadeEnableQuickSubmitBonusPoints.foundModifier
+                            && arcadeEnableQuickSubmitBonusPoints.value.Data)
+                        {
+                            (bool foundModifier, VariableChanged<float> value) arcadeQuickSubmitSecondsPassed =
+                                CustomCampaignGlobal.GetActiveModifierValue(
+                                    c => c.ArcadeQuickSubmitSecondsPassed,
+                                    vCs => vCs.HasChanged);
+
+                            if (arcadeQuickSubmitSecondsPassed.foundModifier)
+                            {
+                                if (InGameAchievementPatches.GetTimeSinceHold() <=
+                                    arcadeQuickSubmitSecondsPassed.value.Data)
+                                {
+                                    (bool foundModifier, VariableChanged<float> value) arcadeQuickSubmitBonusPoints =
+                                        CustomCampaignGlobal.GetActiveModifierValue(
+                                            c => c.ArcadeQuickSubmitBonusPoints,
+                                            vCs => vCs.HasChanged);
+
+                                    if (arcadeQuickSubmitBonusPoints.foundModifier)
+                                    {
+                                        pointsPerCall += arcadeQuickSubmitBonusPoints.value.Data;
+                                    }
+                                    else
+                                    {
+                                        pointsPerCall += 20f;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                if (InGameAchievementPatches.GetTimeSinceHold() <= 10f)
+                                {
+                                    (bool foundModifier, VariableChanged<float> value) arcadeQuickSubmitBonusPoints =
+                                        CustomCampaignGlobal.GetActiveModifierValue(
+                                            c => c.ArcadeQuickSubmitBonusPoints,
+                                            vCs => vCs.HasChanged);
+
+                                    if (arcadeQuickSubmitBonusPoints.foundModifier)
+                                    {
+                                        pointsPerCall += arcadeQuickSubmitBonusPoints.value.Data;
+                                    }
+                                    else
+                                    {
+                                        pointsPerCall += 20f;
+                                    }
+                                }
+                            }
+                        }
+
+                        __instance.playerScore += pointsPerCall * num;
 
                         if (__instance.currentArcadeCombo <= __instance.highestArcadeCombo)
                         {

@@ -11,6 +11,8 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches
         /// </summary>
         private static float holdTime = Time.time;
 
+        private static float submitTime = Time.time;
+
         private static readonly FieldInfo CallerAudioSource =
             typeof(CallerController).GetField("callerAudioSource",
                 BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public);
@@ -60,8 +62,19 @@ namespace NewSafetyHelp.ARG.Achievements.GUI.AchievementPatches
             if (CustomCampaignGlobal.InCustomCampaign
                 && ARGHelper.IsInARG)
             {
-                ARGAchievementHelper.UnlockIKnowThisOneAchievement(holdTime);
+                submitTime = Time.time;
+
+                ARGAchievementHelper.UnlockIKnowThisOneAchievement(holdTime, submitTime);
             }
+        }
+
+        /// <summary>
+        /// Returns the time since the caller was set to hold.
+        /// </summary>
+        /// <returns></returns>
+        public static float GetTimeSinceHold()
+        {
+            return submitTime - holdTime;
         }
     }
 }

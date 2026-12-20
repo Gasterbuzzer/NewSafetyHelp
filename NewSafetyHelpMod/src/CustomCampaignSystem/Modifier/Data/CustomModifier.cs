@@ -211,6 +211,21 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = new List<string>()
         };
 
+        public VariableChanged<bool> ArcadeEnableQuickSubmitBonusPoints = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
+        public VariableChanged<float> ArcadeQuickSubmitBonusPoints = new VariableChanged<float>
+        {
+            Data = 20f
+        };
+
+        public VariableChanged<float> ArcadeQuickSubmitSecondsPassed = new VariableChanged<float>
+        {
+            Data = 10f
+        };
+
         // Scorecard: Weekly Report Icon on Desktop
         public VariableChanged<Sprite> ScorecardIcon = new VariableChanged<Sprite>();
         public VariableChanged<Sprite> ApplicationScorecardIcon = new VariableChanged<Sprite>();
