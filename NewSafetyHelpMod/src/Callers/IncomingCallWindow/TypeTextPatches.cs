@@ -156,7 +156,7 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                                 }
 
                                 float updateRate = 1.0f;
-                                
+
                                 (bool foundModifier, VariableChanged<float> value) arcadeCallTimeTextUpdateRate =
                                     CustomCampaignGlobal.GetActiveModifierValue(c => c.ArcadeCallTimeTextUpdateRate,
                                         vCs => vCs.HasChanged);

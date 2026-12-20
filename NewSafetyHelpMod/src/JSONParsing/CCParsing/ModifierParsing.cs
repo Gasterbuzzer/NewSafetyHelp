@@ -353,6 +353,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = 1.0f
             };
 
+            VariableChanged<bool> arcadeSubmitAnswerAreLockedIn = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
             // (Scorecard) Weekly Report Icon on Desktop
             VariableChanged<Sprite> scorecardIcon = new VariableChanged<Sprite>();
             VariableChanged<Sprite> applicationScorecardIcon = new VariableChanged<Sprite>();
@@ -1064,6 +1069,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_timeout_update_text_rate",
                 ref arcadeCallTimeTextUpdateRate);
 
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "arcade_lock_in_submit_answer",
+                ref arcadeSubmitAnswerAreLockedIn);
+
             /*
              * Scorecard
              */
@@ -1419,6 +1427,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 ArcadeEnableCallTimeOut = arcadeEnableCallTimeOut,
                 ArcadeCallTimeOutTime = arcadeCallTimeOutTime,
                 ArcadeCallTimeTextUpdateRate = arcadeCallTimeTextUpdateRate,
+
+                ArcadeSubmitAnswerAreLockedIn = arcadeSubmitAnswerAreLockedIn,
 
                 ScorecardIcon = scorecardIcon,
                 ScorecardRename = scorecardRename,

@@ -196,6 +196,11 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = 1.0f
         };
 
+        public VariableChanged<bool> ArcadeSubmitAnswerAreLockedIn = new VariableChanged<bool>
+        {
+            Data = false
+        };
+
         // Scorecard: Weekly Report Icon on Desktop
         public VariableChanged<Sprite> ScorecardIcon = new VariableChanged<Sprite>();
         public VariableChanged<Sprite> ApplicationScorecardIcon = new VariableChanged<Sprite>();

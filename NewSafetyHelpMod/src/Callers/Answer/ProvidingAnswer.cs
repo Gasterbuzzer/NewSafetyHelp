@@ -700,6 +700,20 @@ namespace NewSafetyHelp.Callers.Answer
                             LoggingHelper.DebugLog("Stopped the arcade call timer routine.",
                                 LoggingHelper.LoggingCategory.ARCADE);
                         }
+
+                        if (CustomCampaignGlobal.InCustomCampaign)
+                        {
+                            (bool foundModifier, VariableChanged<bool> value) arcadeSubmitAnswerAreLockedIn =
+                                CustomCampaignGlobal.GetActiveModifierValue(c => c.ArcadeSubmitAnswerAreLockedIn,
+                                    vCs => vCs.HasChanged);
+
+                            if (arcadeSubmitAnswerAreLockedIn.foundModifier
+                                && arcadeSubmitAnswerAreLockedIn.value.Data)
+                            {
+                                submitWindowBehavior.gameObject.transform.Find("WindowsBar").Find("CloseButton")
+                                    .gameObject.SetActive(false);
+                            }
+                        }
                     }
 
                     yield return new WaitForSeconds(Random.Range(4, 6));
@@ -709,6 +723,11 @@ namespace NewSafetyHelp.Callers.Answer
                     if (!GlobalVariables.arcadeMode)
                     {
                         GlobalVariables.mainCanvasScript.CreateError("INFO SUCCESSFULLY SENT TO CLIENT. GOOD JOB!");
+                    }
+                    else
+                    {
+                        submitWindowBehavior.gameObject.transform.Find("WindowsBar").Find("CloseButton")
+                            .gameObject.SetActive(true);
                     }
 
                     GlobalVariables.UISoundControllerScript.PlayUISound(GlobalVariables.UISoundControllerScript
