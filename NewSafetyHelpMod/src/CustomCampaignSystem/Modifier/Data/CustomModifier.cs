@@ -542,6 +542,7 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
             Data = 1f
         };
 
+        // Hint
         public VariableChanged<bool> EnableDayStartHint = new VariableChanged<bool>
         {
             Data = false
@@ -638,6 +639,11 @@ namespace NewSafetyHelp.CustomCampaignSystem.Modifier.Data
         };
 
         public VariableChanged<bool> DisableHintImageBackground = new VariableChanged<bool>
+        {
+            Data = false
+        };
+        
+        public VariableChanged<bool> HintAllowGoOffScreen = new VariableChanged<bool>
         {
             Data = false
         };

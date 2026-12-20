@@ -580,7 +580,20 @@ namespace NewSafetyHelp.Callers.UI
                             hintTextComponent.fontSize = 20;
                         }
 
-                        hintTextComponent.overflowMode = TextOverflowModes.Ellipsis;
+                        (bool foundModifier, VariableChanged<bool> value) hintAllowGoOffScreen =
+                            CustomCampaignGlobal.GetActiveModifierValue(c => c.HintAllowGoOffScreen,
+                                vCs => vCs.HasChanged);
+
+                        if (hintAllowGoOffScreen.foundModifier
+                            && hintAllowGoOffScreen.value.Data)
+                        {
+                            hintTextComponent.overflowMode = TextOverflowModes.Overflow;
+                        }
+                        else
+                        {
+                            hintTextComponent.overflowMode = TextOverflowModes.Ellipsis;
+                        }
+
                         hintTextComponent.verticalAlignment = VerticalAlignmentOptions.Top;
 
                         (bool foundModifier, VariableChanged<List<string>> value) hintForTheDay =

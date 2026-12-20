@@ -699,6 +699,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 Data = 1f
             };
 
+            // Hint
             VariableChanged<bool> enableDayStartHint = new VariableChanged<bool>
             {
                 Data = false
@@ -795,6 +796,11 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             };
 
             VariableChanged<bool> disableHintImageBackground = new VariableChanged<bool>
+            {
+                Data = false
+            };
+
+            VariableChanged<bool> hintAllowGoOffScreen = new VariableChanged<bool>
             {
                 Data = false
             };
@@ -1311,6 +1317,7 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "in_game_clock_in_animation_scale",
                 ref clockInAnimationScale);
 
+            // Hint
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "enable_hint_for_day",
                 ref enableDayStartHint);
 
@@ -1370,6 +1377,9 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
 
             ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "disable_hint_image_background",
                 ref disableHintImageBackground);
+
+            ParsingHelper.TryAssignWithChangedBool(jObjectParsed, "allow_hints_to_go_offscreen",
+                ref hintAllowGoOffScreen);
 
             /*
              * Entry
@@ -1579,6 +1589,8 @@ namespace NewSafetyHelp.JSONParsing.CCParsing
                 HintForTheDayAlignLeft = hintForTheDayAlignLeft,
 
                 DisableHintImageBackground = disableHintImageBackground,
+
+                HintAllowGoOffScreen = hintAllowGoOffScreen,
 
                 EntryPlaceholderImage = entryPlaceholderImage,
 
