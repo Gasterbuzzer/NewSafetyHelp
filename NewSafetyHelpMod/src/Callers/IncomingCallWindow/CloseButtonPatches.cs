@@ -28,6 +28,15 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
             {
                 InGameAchievementPatches.CheckARGAchievementsOnHoldWithEntry();
 
+                if (CustomCampaignGlobal.InCustomCampaign)
+                {
+                    // Disable Input blocker if enabled
+                    if (GlobalVariables.mainCanvasScript.inputBlocker != null)
+                    {
+                        GlobalVariables.mainCanvasScript.inputBlocker.SetActive(false);
+                    }
+                }
+
                 if (GlobalVariables.callerControllerScript.currentCallerID ==
                     GlobalVariables.callerControllerScript.callers.Length - 1)
                 {
@@ -128,7 +137,7 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                     GlobalVariables.UISoundControllerScript.PlayUISound(GlobalVariables.UISoundControllerScript
                         .disconnect);
 
-                    if (CustomCampaignGlobal.InCustomCampaign 
+                    if (CustomCampaignGlobal.InCustomCampaign
                         && !GlobalVariables.arcadeMode)
                     {
                         // If the next caller is the last, and we skip it (Consequence caller that we got right).

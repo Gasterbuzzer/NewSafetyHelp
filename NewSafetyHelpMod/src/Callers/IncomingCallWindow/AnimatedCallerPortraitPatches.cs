@@ -109,7 +109,7 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                     }
                 }
 
-                __instance.myName.text = "CURRENT CALLER: " + currentCallerProfile.callerName.ToUpper();
+                __instance.myName.text = "CURRENT CALLER: " + currentCallerProfile.callerName.ToUpperInvariant();
                 __instance.myTranscription.text = currentCallerProfile.callTranscription;
                 __instance.myTranscription.maxVisibleCharacters = 0;
                 __instance.holdButton.SetActive(false);
@@ -150,9 +150,17 @@ namespace NewSafetyHelp.Callers.IncomingCallWindow
                     return true;
                 }
 
-                __instance.callerNameText.text = "CURRENT CALLER: " + profile.callerName.ToUpper();
+                __instance.callerNameText.text = "CURRENT CALLER: " + profile.callerName.ToUpperInvariant();
 
                 __instance.callerPortrait.sprite = profile.callerPortrait;
+
+                if (CustomCampaignGlobal.InCustomCampaign)
+                {
+                    if (GlobalVariables.mainCanvasScript.inputBlocker != null)
+                    {
+                        GlobalVariables.mainCanvasScript.inputBlocker.SetActive(true);
+                    }
+                }
 
                 // If we are in the custom campaign and got a warning caller. We remove everything not used.
                 bool isWarningOrGameOverCaller = profile == GlobalVariables.callerControllerScript.warningCall
