@@ -1317,6 +1317,9 @@ namespace NewSafetyHelp.Callers.UI
 
                             clockOutButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(-0.0015f, -160);
 
+                            GameObject shiftEndedText = clockOutElements.transform.GetChild(0).gameObject;
+                            shiftEndedText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 200f);
+
                             // Refresh the tip.
 
                             GameObject hintParent = clockInPanel.transform.Find("HintSystemUIParent").gameObject;
